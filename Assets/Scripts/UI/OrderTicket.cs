@@ -1,8 +1,10 @@
+using ColorFood.Data;
 using NUnit.Framework;
 using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.Mesh;
 
 public class OrderTicket : MonoBehaviour
 {
@@ -21,6 +23,8 @@ public class OrderTicket : MonoBehaviour
     public bool IsLeaving { get; private set; }
     public bool PatiencePaused { get; set; }
     public bool PatienceStarted { get; set; }   // OrderRail bật khi thẻ đã vào hẳn màn hình
+    public RecipeDefinition Dish { get; private set; }
+    public event Action<OrderTicket> Clicked;
     public float Patience01 => patienceDuration > 0f ? _remaining / patienceDuration : 0f;
     /// <summary>Gọi khi thẻ đã mờ hẳn, ngay trước khi bị xóa.</summary>
     public event Action<OrderTicket> Removed;
@@ -35,12 +39,15 @@ public class OrderTicket : MonoBehaviour
         if (_group == null) _group = gameObject.AddComponent<CanvasGroup>();
         _remaining = patienceDuration;
         UpdateBar();
+        Button button = GetComponent<Button>();
+        if (button != null) button.onClick.AddListener(() => Clicked?.Invoke(this));
     }
     /// <summary>OrderRail gọi ngay sau khi sinh thẻ.</summary>
-    public void Setup(Sprite food, float patience)
+    public void Setup(RecipeDefinition dish, float patience)
     {
-        if (food!=null && foodImage!=null)
-            foodImage.sprite = food;
+        Dish = dish;
+        if (dish != null && dish.dishImage != null && foodImage != null) foodImage.sprite = dish.dishImage;
+        patienceDuration = patience;
         _remaining = patience;
         UpdateBar();
     }

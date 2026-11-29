@@ -3,6 +3,7 @@ using UnityEngine;
 using ColorFood.Data;
 using ColorFood.Drawing;
 using ColorFood.Recognition;
+using UnityEngine.UI;
 
 namespace ColorFood.Game
 {
@@ -450,7 +451,7 @@ namespace ColorFood.Game
 
         private void DrawOrder()
         {
-            Texture2D dish = _recipe.dishImage;
+            Texture2D dish = _recipe.dishImage.texture;
             var box = new Rect(_w / 2 - 520, 60, 1040, dish != null ? 960 : 760);
             GUI.Box(box, GUIContent.none, _box);
             GUI.Label(new Rect(box.x, box.y + 24, box.width, 56),
@@ -586,7 +587,7 @@ namespace ColorFood.Game
                 // Mục tiêu: món sẽ nấu
                 var goal = new Rect(40, 40, 220, 220);
                 GUI.Box(goal, GUIContent.none, _box);
-                GUI.DrawTexture(Inset(goal, 12), _recipe.dishImage, ScaleMode.ScaleToFit);
+                GUI.DrawTexture(Inset(goal, 12), _recipe.dishImage.texture, ScaleMode.ScaleToFit);
                 GUI.Label(new Rect(goal.x, goal.yMax + 6, goal.width, 36), "Goal", _text);
             }
 
@@ -652,7 +653,7 @@ namespace ColorFood.Game
                 // Món hiện dần theo tiến độ nấu
                 var old = GUI.color;
                 GUI.color = new Color(1f, 1f, 1f, t);
-                GUI.DrawTexture(new Rect(_w / 2 - 500 + 200, _h / 2 - 340, 300, 300), _recipe.dishImage, ScaleMode.ScaleToFit);
+                GUI.DrawTexture(new Rect(_w / 2 - 500 + 200, _h / 2 - 340, 300, 300), _recipe.dishImage.texture, ScaleMode.ScaleToFit);
                 GUI.color = old;
             }
             var track = new Rect(_w / 2 - 500, _h / 2, 700, 40);
@@ -663,7 +664,7 @@ namespace ColorFood.Game
 
         private void DrawDishResult()
         {
-            Texture2D dish = _recipe.dishImage;
+            Texture2D dish = _recipe.dishImage.texture;
             var box = new Rect(_w / 2 - 560, dish != null ? 40 : 90, 1120, dish != null ? 1000 : 880);
             GUI.Box(box, GUIContent.none, _box);
             GUI.Label(new Rect(box.x, box.y + 20, box.width, 56), _recipe.dishName, _title);

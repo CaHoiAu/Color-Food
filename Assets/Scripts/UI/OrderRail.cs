@@ -1,3 +1,4 @@
+using ColorFood.Data;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,8 @@ public class OrderRail : MonoBehaviour
     [Header("Tham chiếu")]
     [SerializeField] private RectTransform ticketArea;
     [SerializeField] private OrderTicket ticketPrefab;
-    [SerializeField] private Sprite[] foodSprites;
+    [SerializeField] private RecipeDefinition[] dishes;   // các món có thể được gọi
+    [SerializeField] private DishPopup dishPopup;         // kéo object DishPopup vào
 
     [Header("Chạy & xếp hàng")]
     [SerializeField] private float spawnInterval = 6f;
@@ -53,12 +55,11 @@ public class OrderRail : MonoBehaviour
         float w = t.Rect.rect.width;
         t.Rect.anchoredPosition = new Vector2(-w, 0f);   // bắt đầu ngoài mép trái
 
-        Sprite food = (foodSprites != null && foodSprites.Length > 0)
-            ? foodSprites[Random.Range(0, foodSprites.Length)]
-            : null;
-        t.Setup(food, patienceDuration);
+        RecipeDefinition dish = PickValidRecipe();       // chọn ngẫu nhiên 1 món hợp lệ
+        t.Setup(dish, patienceDuration);
         t.PatiencePaused = _patiencePaused;
         t.Removed += OnTicketRemoved;
+        t.Clicked += OnTicketClicked;                    // bấm thẻ → mở popup
 
         _tickets.Add(t);
     }
@@ -84,6 +85,19 @@ public class OrderRail : MonoBehaviour
             }
             if (!t.PatienceStarted && t.Rect.anchoredPosition.x >= 0f) t.PatienceStarted = true;
         }
+    }
+    private RecipeDefinition PickValidRecipe()
+    {
+        if (dishes == null) return null;
+        var valid = new List<RecipeDefinition>();
+        foreach (RecipeDefinition r in dishes)
+            if (r != null && r.IsValid) valid.Add(r);
+        return valid.Count > 0 ? valid[Random.Range(0, valid.Count)] : null;
+    }
+
+    private void OnTicketClicked(OrderTicket t)
+    {
+        if (dishPopup != null && t.Dish != null) dishPopup.Show(t.Dish);
     }
     private void OnTicketRemoved(OrderTicket t)
     {

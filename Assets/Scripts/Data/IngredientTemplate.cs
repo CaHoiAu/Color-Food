@@ -56,7 +56,15 @@ namespace ColorFood.Data
         [Header("Định danh")]
         public string ingredientId = "new_ingredient";
         public string displayName = "";
+        public Sprite icon;
         public ShapeType shapeType = ShapeType.Blob;
+
+        [Header("Recipe book")]
+        public int unlockLevel = 1;   // level mở trang này trong sách
+        public Sprite stepsImage;     // hình các bước vẽ
+        public Sprite passExample;    // hình vẽ ĐẠT mẫu
+        public Sprite failExample;    // hình vẽ KHÔNG đạt mẫu (vd cà chua vẽ thành ớt chuông)
+        public List<Color> colors = new List<Color>();   // các màu cần dùng
 
         [Header("Chấm điểm")]
         [Tooltip("Khoảng cách ứng với score = 0, RIÊNG cho nguyên liệu này. " +

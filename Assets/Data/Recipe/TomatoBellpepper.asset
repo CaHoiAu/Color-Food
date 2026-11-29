@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TomatoBellpepper
   m_EditorClassIdentifier: 
   dishName: Ramen Tomato Bellpepper
-  dishImage: {fileID: 2800000, guid: 7428367d9a170cb47aab555254518513, type: 3}
+  dishImage: {fileID: 6845195474883994299, guid: 8775358e6c3792c43a7464720ea22794, type: 3}
   ingredients:
   - {fileID: 11400000, guid: 5cf8f046806f3834792f22c126198876, type: 2}
   - {fileID: 11400000, guid: 5c3c26dab517cc0498c60830df019d36, type: 2}
