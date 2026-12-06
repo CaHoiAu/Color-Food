@@ -254,8 +254,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc28d7390b3f69444acdbe5a1a25f960, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  colorImage: {fileID: 0}
-  button: {fileID: 0}
-  lockIcon: {fileID: 0}
+  colorImage: {fileID: 4196894070356757732}
+  button: {fileID: 9020942929444319599}
+  lockIcon: {fileID: 1444397083527499622}
   selectedFrame: {fileID: 0}
   lockedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}

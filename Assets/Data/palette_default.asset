@@ -13,68 +13,44 @@ MonoBehaviour:
   m_Name: palette_default
   m_EditorClassIdentifier: 
   entries:
-  - name: white
-    color:
-      serializedVersion: 2
-      rgba: 4294967295
-  - name: cream
-    color:
-      serializedVersion: 2
-      rgba: 4291685365
-  - name: grey
-    color:
-      serializedVersion: 2
-      rgba: 4288059030
-  - name: brown
-    color:
-      serializedVersion: 2
-      rgba: 4280829550
-  - name: tan
-    color:
-      serializedVersion: 2
-      rgba: 4286098130
-  - name: red
+  - name: Red
     color:
       serializedVersion: 2
       rgba: 4280821980
-  - name: dark red
-    color:
-      serializedVersion: 2
-      rgba: 4279833740
-  - name: pink
-    color:
-      serializedVersion: 2
-      rgba: 4289372405
-  - name: orange
-    color:
-      serializedVersion: 2
-      rgba: 4280192240
-  - name: yellow
-    color:
-      serializedVersion: 2
-      rgba: 4280866810
-  - name: pale yellow
-    color:
-      serializedVersion: 2
-      rgba: 4288737530
-  - name: green
+  - name: Green
     color:
       serializedVersion: 2
       rgba: 4282165830
-  - name: dark green
+  - name: Orange
+    color:
+      serializedVersion: 2
+      rgba: 4280192240
+  - name: Yellow
+    color:
+      serializedVersion: 2
+      rgba: 4280866810
+  - name: Dark Green
     color:
       serializedVersion: 2
       rgba: 4280837150
-  - name: light green
+  - name: Brown
     color:
       serializedVersion: 2
-      rgba: 4285455530
-  - name: purple
+      rgba: 4280829550
+  - name: Pink
+    color:
+      serializedVersion: 2
+      rgba: 4289372405
+  - name: Purple
     color:
       serializedVersion: 2
       rgba: 4288035960
-  - name: blue
+  - name: Blue
     color:
       serializedVersion: 2
       rgba: 4291325500
+  - name: Black
+    color:
+      serializedVersion: 2
+      rgba: 4278190080
   tolerance: 0.25

@@ -109,6 +109,7 @@ namespace ColorFood.Game
         private GUIStyle _title, _text, _big, _box, _button, _swatch, _toggle;
 
         private ColorPaletteAsset Palette => canvas != null ? canvas.Palette : null;
+        private Texture2D DishTexture => _recipe != null && _recipe.dishImage != null ? _recipe.dishImage.texture : null;
         private Slot Current => _current >= 0 && _current < _slots.Count ? _slots[_current] : null;
 
         // ------------------------------------------------------------------
@@ -250,7 +251,7 @@ namespace ColorFood.Game
             if (s.Passed)
             {
                 // Đạt: biến bức vẽ thành dạng hoàn thiện ngay trên canvas
-                s.Finished = RenderFinished(SketchCleaner.Clean(sketch));
+                s.Finished = RenderFinished(SketchCleaner.Clean(sketch), s.Template);
                 canvas.ShowOverride(s.Finished);
             }
 
@@ -348,62 +349,12 @@ namespace ColorFood.Game
             if (s == null && t.IsValid) s = ColorSketch.FromStrokes(t.GetVariantPoints(0));
             if (s == null) return null;
             uv = ContentUv(s);
-            return RenderFinished(s);
+            return RenderFinished(s, t);
         }
 
-        /// <summary>
-        /// Ảnh màu → texture "hoàn thiện": màu phẳng theo palette, viền ngoài đậm (2 ô),
-        /// đường ranh giữa hai màu hơi tối. Phủ đúng khung canvas để thay thế bức vẽ.
-        /// </summary>
-        private Texture2D RenderFinished(ColorSketch s)
-        {
-            int n = s.Size;
-            var pixels = new Color32[n * n];
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                {
-                    int i = y * n + x;
-                    int c = s.Cells[i];
-                    if (c == ColorSketch.Empty) { pixels[i] = new Color32(0, 0, 0, 0); continue; }
+        private Texture2D RenderFinished(ColorSketch sk, IngredientTemplate t) => SketchRender.Finished(sk, Palette, t);
 
-                    Color32 baseColor = c >= 0 && c < Palette.Count ? Palette.ColorOf(c) : new Color32(40, 40, 40, 255);
-                    bool outer = false, seam = false;
-                    for (int dy = -2; dy <= 2 && !outer; dy++)
-                        for (int dx = -2; dx <= 2; dx++)
-                        {
-                            int nx = x + dx, ny = y + dy;
-                            int nc = nx < 0 || ny < 0 || nx >= n || ny >= n ? ColorSketch.Empty : s.Cells[ny * n + nx];
-                            if (nc == ColorSketch.Empty) { outer = true; break; }
-                            if (nc != c && dx * dx + dy * dy <= 1) seam = true;
-                        }
-                    float k = outer ? 0.45f : seam ? 0.75f : 1f;
-                    pixels[i] = new Color32((byte)(baseColor.r * k), (byte)(baseColor.g * k), (byte)(baseColor.b * k), 255);
-                }
-            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false)
-            { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-            tex.SetPixels32(pixels);   // hàng 0 = dưới cùng, khớp hệ trục Y-lên của ảnh màu và canvas
-            tex.Apply();
-            return tex;
-        }
-
-        /// <summary>Khung (UV 0..1) bao phần có màu, chừa lề — để hình thu nhỏ chỉ hiện nguyên liệu.</summary>
-        private static Rect ContentUv(ColorSketch s)
-        {
-            int n = s.Size, minX = n, minY = n, maxX = -1, maxY = -1;
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                    if (s.Cells[y * n + x] != ColorSketch.Empty)
-                    {
-                        if (x < minX) minX = x;
-                        if (x > maxX) maxX = x;
-                        if (y < minY) minY = y;
-                        if (y > maxY) maxY = y;
-                    }
-            if (maxX < 0) return new Rect(0, 0, 1, 1);
-            float side = Mathf.Max(maxX - minX, maxY - minY) * 1.15f + 4;
-            float cx = (minX + maxX) / 2f, cy = (minY + maxY) / 2f;
-            return new Rect((cx - side / 2) / n, (cy - side / 2) / n, side / n, side / n);
-        }
+        private static Rect ContentUv(ColorSketch sk) => SketchRender.ContentUv(sk);
 
         private int DarkestColor()
         {
@@ -451,7 +402,7 @@ namespace ColorFood.Game
 
         private void DrawOrder()
         {
-            Texture2D dish = _recipe.dishImage.texture;
+            Texture2D dish = DishTexture;
             var box = new Rect(_w / 2 - 520, 60, 1040, dish != null ? 960 : 760);
             GUI.Box(box, GUIContent.none, _box);
             GUI.Label(new Rect(box.x, box.y + 24, box.width, 56),
@@ -587,7 +538,7 @@ namespace ColorFood.Game
                 // Mục tiêu: món sẽ nấu
                 var goal = new Rect(40, 40, 220, 220);
                 GUI.Box(goal, GUIContent.none, _box);
-                GUI.DrawTexture(Inset(goal, 12), _recipe.dishImage.texture, ScaleMode.ScaleToFit);
+                GUI.DrawTexture(Inset(goal, 12), DishTexture, ScaleMode.ScaleToFit);
                 GUI.Label(new Rect(goal.x, goal.yMax + 6, goal.width, 36), "Goal", _text);
             }
 
@@ -653,7 +604,7 @@ namespace ColorFood.Game
                 // Món hiện dần theo tiến độ nấu
                 var old = GUI.color;
                 GUI.color = new Color(1f, 1f, 1f, t);
-                GUI.DrawTexture(new Rect(_w / 2 - 500 + 200, _h / 2 - 340, 300, 300), _recipe.dishImage.texture, ScaleMode.ScaleToFit);
+                GUI.DrawTexture(new Rect(_w / 2 - 500 + 200, _h / 2 - 340, 300, 300), DishTexture, ScaleMode.ScaleToFit);
                 GUI.color = old;
             }
             var track = new Rect(_w / 2 - 500, _h / 2, 700, 40);
@@ -664,7 +615,7 @@ namespace ColorFood.Game
 
         private void DrawDishResult()
         {
-            Texture2D dish = _recipe.dishImage.texture;
+            Texture2D dish = DishTexture;
             var box = new Rect(_w / 2 - 560, dish != null ? 40 : 90, 1120, dish != null ? 1000 : 880);
             GUI.Box(box, GUIContent.none, _box);
             GUI.Label(new Rect(box.x, box.y + 20, box.width, 56), _recipe.dishName, _title);

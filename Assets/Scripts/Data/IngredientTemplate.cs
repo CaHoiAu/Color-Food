@@ -10,6 +10,44 @@ namespace ColorFood.Data
     /// </summary>
     public enum ShapeType { Circle, Ellipse, Blob, Rectangle, Triangle, Strip, Other }
 
+    /// <summary>Sáu khối cơ bản dùng để đổ bóng nguyên liệu hoàn chỉnh (cel shading).</summary>
+    public enum ShadeBlock
+    {
+        /// <summary>CẦU: cà chua, cam, nho, bông súp lơ.</summary>
+        Sphere,
+        /// <summary>TRỤ: chân nấm, chuối, xúc xích, cuống.</summary>
+        Cylinder,
+        /// <summary>NÓN: cà rốt, đầu ớt, quả dâu.</summary>
+        Cone,
+        /// <summary>VÒM: mũ nấm, phần bông súp lơ, bánh bao (mặt dưới luôn tối).</summary>
+        Dome,
+        /// <summary>DẸT: lá, lát phô mai, lát bánh mì.</summary>
+        Flat,
+        /// <summary>MẶT UỐN SÓNG: xà lách, cải xoăn, lá cà rốt.</summary>
+        Wavy
+    }
+
+    /// <summary>
+    /// Một bộ phận khi đổ bóng: các ô màu người chơi tô bằng một trong <see cref="colors"/>
+    /// được coi là bộ phận này và đổ bóng theo <see cref="block"/>.
+    /// </summary>
+    [System.Serializable]
+    public class ShadePart
+    {
+        [Tooltip("Tên bộ phận (dùng cho ô 'On Top Of' của bộ phận khác).")]
+        public string name = "body";
+        [Tooltip("Tên màu trong palette (không phân biệt hoa thường), vd red, dark red.")]
+        public string[] colors = new string[0];
+        public ShadeBlock block = ShadeBlock.Sphere;
+        [Tooltip("Tên bộ phận nằm DƯỚI bộ phận này. Bộ phận này đổ một dải bóng tiếp giáp lên nó " +
+                 "và viền chỗ hai bộ phận chạm nhau dùng màu viền của bộ phận này. Để trống = không có.")]
+        public string onTopOf = "";
+        [Tooltip("Chi tiết nhận diện (hạt dâu, gân lá, rãnh ớt...): tô phẳng màu NỀN, nằm trên lớp bóng.")]
+        public bool detail;
+        [Tooltip("Chỉ cho khối DẸT: thêm một vệt SÁNG mảnh dọc mép trên-trái.")]
+        public bool flatHighlight;
+    }
+
     /// <summary>
     /// Một nét vẽ mẫu PHỤ của nguyên liệu (cách vẽ khác: nhìn nghiêng, cắt
     /// lát, số nét khác…). Điểm thô, cùng hệ tọa độ với rawPoints.
@@ -111,6 +149,13 @@ namespace ColorFood.Data
         [Tooltip("Luật từng bộ phận: số lượng, diện tích, màu. Để trống = chỉ chấm hình. " +
                  "Có thể điền nhanh bằng menu Color Food → Presets.")]
         public PartRule[] parts = new PartRule[0];
+
+        [Header("Đổ bóng nguyên liệu hoàn chỉnh")]
+        [Tooltip("Khối cho các màu không có trong danh sách Shade Parts.")]
+        public ShadeBlock defaultShadeBlock = ShadeBlock.Sphere;
+        [Tooltip("Mỗi bộ phận: màu nào → khối cơ bản nào, nằm trên bộ phận nào. Để trống = cả nguyên " +
+                 "liệu dùng Default Shade Block.")]
+        public ShadePart[] shadeParts = new ShadePart[0];
 
         [Header("Cách chấm ảnh màu (không phân biệt viền / tô)")]
         [Tooltip("Khoảng cách hình THÂN D (Chamfer p95 + IoU) ứng với điểm hình = 0. " +
