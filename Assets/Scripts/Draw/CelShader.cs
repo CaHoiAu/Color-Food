@@ -12,7 +12,8 @@ namespace ColorFood.Drawing
     ///   • một nguồn sáng duy nhất từ TRÊN-TRÁI 45°;
     ///   • màu TỐI / SÁNG / TỐI SÂU / VIỀN suy ra từ màu palette theo HSV;
     ///   • khối của từng bộ phận khai trong IngredientTemplate.shadeParts (6 khối cơ bản);
-    ///   • thứ tự lớp: TỐI → NỀN (vùng sáng) → bóng tiếp giáp → điểm SÁNG → chi tiết → VIỀN.
+    ///   • thứ tự lớp: TỐI → NỀN (vùng sáng) → bóng tiếp giáp → điểm SÁNG → chi tiết
+    ///     (→ VIỀN nếu bật DrawOutline; mặc định không viền).
     /// Hình dạng và màu giữ nguyên như người chơi vẽ. Chưa làm khối con lặp lại (bông súp lơ,
     /// múi ớt...). Hàng 0 của texture = dưới cùng, khớp ColorSketch.
     /// </summary>
@@ -32,7 +33,20 @@ namespace ColorFood.Drawing
         private const float DomeUnder = 0.15f;          // mặt dưới của VÒM
         private const float FlatEdge = 0.10f;           // cạnh dày của khối DẸT (× r)
         private const float WavyEdge = 0.12f;           // mặt quay xuống-phải của MẶT SÓNG (× r)
+        /// <summary>
+        /// Vẽ VIỀN quanh nguyên liệu và giữa các bộ phận. Mặc định TẮT: các bộ phận tách nhau bằng
+        /// màu và bóng tiếp giáp. Đặt true (vd trong Awake của một script) để bật lại.
+        /// </summary>
+        public static bool DrawOutline = false;
+
+        /// <summary>Độ làm mượt mép (× kích thước một ô ảnh màu). Lớn hơn = mép tròn trịa hơn nhưng
+        /// góc nhọn (đầu cuống, mép lá) bị bo tròn hơn.</summary>
+        public static float EdgeSmooth = 5f;
+
         private const int MinComponent = 30;            // mảnh nhỏ hơn (pixel) bỏ qua đổ bóng
+        // VIỀN = TỐI giảm sáng 40% (cùng hue): đủ tối để không lẫn với vùng bóng
+        // hay với màu sẫm cùng họ trong palette (vd viền của red ≠ dark red).
+        private const float OutlineDarken = 0.60f;
 
         private struct Tones
         {
@@ -61,13 +75,15 @@ namespace ColorFood.Drawing
             // ---------- 1. Nâng độ phân giải, làm mượt mép ----------
             var ids = new List<int>();
             foreach (int c in s.Cells) if (c != ColorSketch.Empty && !ids.Contains(c)) ids.Add(c);
-            var tex = new Texture2D(S, S, TextureFormat.RGBA32, false)
+            // có mipmap: hiện nhỏ (trong giỏ, lúc kéo) vẫn mượt, không vỡ hạt
+            var tex = new Texture2D(S, S, TextureFormat.RGBA32, true)
             { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             var outPx = new Color32[N];
-            if (ids.Count == 0) { tex.SetPixels32(outPx); tex.Apply(); return tex; }
+            if (ids.Count == 0) { tex.SetPixels32(outPx); tex.Apply(true); return tex; }
 
-            int blurR = Mathf.Max(1, Mathf.RoundToInt(sc * 1.25f));
-            float alphaK = (2 * blurR + 1) / 1.5f;              // mép trong suốt dày ~1.5 px
+            // Làm mượt mép: 2 lượt làm mờ hộp (≈ lọc tam giác) xóa bậc thang của lưới ô ảnh màu
+            int blurR = Mathf.Max(1, Mathf.RoundToInt(sc * EdgeSmooth));
+            float alphaK = (2 * blurR + 1) * 0.75f / 1.5f;      // mép trong suốt dày ~2 px
             var cov = new float[N];
             var best = new float[N];
             var col = new int[N];
@@ -77,6 +93,7 @@ namespace ColorFood.Drawing
             {
                 for (int i = 0; i < low.Length; i++) low[i] = s.Cells[i] == ids[k] ? 1f : 0f;
                 float[] m = Upsample(low, n, sc);
+                BoxBlur(m, S, blurR);
                 BoxBlur(m, S, blurR);
                 for (int i = 0; i < N; i++)
                 {
@@ -156,7 +173,7 @@ namespace ColorFood.Drawing
                 if (x < minX) minX = x; if (x > maxX) maxX = x;
                 if (y < minY) minY = y; if (y > maxY) maxY = y;
             }
-            if (maxX < 0) { tex.SetPixels32(outPx); tex.Apply(); return tex; }
+            if (maxX < 0) { tex.SetPixels32(outPx); tex.Apply(true); return tex; }
 
             // ---------- 3. Đổ bóng từng khối (theo từng mảng liền) ----------
             var tone = new byte[N];
@@ -211,46 +228,51 @@ namespace ColorFood.Drawing
                 }
             }
 
-            // ---------- 5. Khoảng cách tới biên bộ phận (để vẽ VIỀN) ----------
+            // ---------- 5. Khoảng cách tới biên bộ phận (chỉ khi vẽ VIỀN) ----------
             float outline = Mathf.Max(2f, OutlineRatio * (Mathf.Max(maxX - minX, maxY - minY) + 1));
-            int reach = Mathf.CeilToInt(outline) + 2;
-            var dist = new float[N];
-            var src = new int[N];
-            var otherPart = new int[N];
-            var otherCol = new int[N];
-            var queue = new Queue<int>();
-            for (int i = 0; i < N; i++)
+            float[] dist = null;
+            int[] src = null, otherPart = null, otherCol = null;
+            if (DrawOutline)
             {
-                dist[i] = float.MaxValue; src[i] = -1;
-                if (part[i] == Outside) continue;
-                int x = i % S, y = i / S;
-                int nb = -1;
-                if (x == 0 || x == S - 1 || y == 0 || y == S - 1) nb = -2;
-                else if (part[i - 1] != part[i]) nb = i - 1;
-                else if (part[i + 1] != part[i]) nb = i + 1;
-                else if (part[i - S] != part[i]) nb = i - S;
-                else if (part[i + S] != part[i]) nb = i + S;
-                if (nb == -1) continue;
-                dist[i] = 0; src[i] = i;
-                otherPart[i] = nb >= 0 ? part[nb] : Outside;
-                otherCol[i] = nb >= 0 ? col[nb] : ColorSketch.Empty;
-                queue.Enqueue(i);
-            }
-            while (queue.Count > 0)
-            {
-                int q = queue.Dequeue();
-                int qx = q % S, qy = q / S, o = src[q], ox = o % S, oy = o / S;
-                for (int dy = -1; dy <= 1; dy++)
-                    for (int dx = -1; dx <= 1; dx++)
-                    {
-                        if (dx == 0 && dy == 0) continue;
-                        int nx = qx + dx, ny = qy + dy;
-                        if (nx < 0 || ny < 0 || nx >= S || ny >= S) continue;
-                        int j = ny * S + nx;
-                        if (part[j] != part[q]) continue;
-                        float d = Mathf.Sqrt((nx - ox) * (nx - ox) + (ny - oy) * (ny - oy));
-                        if (d < dist[j] && d <= reach) { dist[j] = d; src[j] = o; queue.Enqueue(j); }
-                    }
+                int reach = Mathf.CeilToInt(outline) + 2;
+                dist = new float[N];
+                src = new int[N];
+                otherPart = new int[N];
+                otherCol = new int[N];
+                var queue = new Queue<int>();
+                for (int i = 0; i < N; i++)
+                {
+                    dist[i] = float.MaxValue; src[i] = -1;
+                    if (part[i] == Outside) continue;
+                    int x = i % S, y = i / S;
+                    int nb = -1;
+                    if (x == 0 || x == S - 1 || y == 0 || y == S - 1) nb = -2;
+                    else if (part[i - 1] != part[i]) nb = i - 1;
+                    else if (part[i + 1] != part[i]) nb = i + 1;
+                    else if (part[i - S] != part[i]) nb = i - S;
+                    else if (part[i + S] != part[i]) nb = i + S;
+                    if (nb == -1) continue;
+                    dist[i] = 0; src[i] = i;
+                    otherPart[i] = nb >= 0 ? part[nb] : Outside;
+                    otherCol[i] = nb >= 0 ? col[nb] : ColorSketch.Empty;
+                    queue.Enqueue(i);
+                }
+                while (queue.Count > 0)
+                {
+                    int q = queue.Dequeue();
+                    int qx = q % S, qy = q / S, o = src[q], ox = o % S, oy = o / S;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            if (dx == 0 && dy == 0) continue;
+                            int nx = qx + dx, ny = qy + dy;
+                            if (nx < 0 || ny < 0 || nx >= S || ny >= S) continue;
+                            int j = ny * S + nx;
+                            if (part[j] != part[q]) continue;
+                            float d = Mathf.Sqrt((nx - ox) * (nx - ox) + (ny - oy) * (ny - oy));
+                            if (d < dist[j] && d <= reach) { dist[j] = d; src[j] = o; queue.Enqueue(j); }
+                        }
+                }
             }
 
             // ---------- 6. Tô màu ----------
@@ -259,16 +281,15 @@ namespace ColorFood.Drawing
                 tones[c] = MakeTones(palette != null && c >= 0 && c < palette.Count
                     ? (Color)palette.ColorOf(c) : new Color(0.35f, 0.35f, 0.35f));
 
+            // 6a. Điểm bên trong hình
             for (int i = 0; i < N; i++)
             {
-                if (alpha[i] <= 0f || col[i] == ColorSketch.Empty) continue;
+                if (!inside[i] || alpha[i] <= 0f) continue;
                 Tones t = tones[col[i]];
-                Color32 c;
-                if (!inside[i]) c = t.Outline;                                  // mép mềm ngoài cùng
-                else
+                PartInfo p = parts[part[i]];
+                Color32 c = p.Detail ? t.Base : t.Of(tone[i]);                  // chi tiết: NỀN, trên lớp bóng
+                if (DrawOutline)
                 {
-                    PartInfo p = parts[part[i]];
-                    c = p.Detail ? t.Base : t.Of(tone[i]);                      // chi tiết: NỀN, trên lớp bóng
                     int o = src[i];
                     if (o >= 0)
                     {
@@ -285,8 +306,23 @@ namespace ColorFood.Drawing
                 c.a = (byte)Mathf.RoundToInt(alpha[i] * 255f);
                 outPx[i] = c;
             }
+
+            // 6a'. Khử răng cưa ranh giới giữa các tông / màu bên trong (quy tắc cho phép 1–2 px)
+            AntiAliasInterior(outPx, inside, S);
+
+            // 6b. Mép mềm ngoài cùng (khử răng cưa): có viền → màu VIỀN; không viền → màu của
+            //     điểm bên trong gần nhất, để mép đúng tông NỀN / TỐI chỗ đó.
+            for (int i = 0; i < N; i++)
+            {
+                if (inside[i] || alpha[i] <= 0f || col[i] == ColorSketch.Empty) continue;
+                Color32 c = DrawOutline ? tones[col[i]].Outline : NearestInside(i, S, inside, outPx, tones[col[i]].Base);
+                c.a = (byte)Mathf.RoundToInt(alpha[i] * 255f);
+                outPx[i] = c;
+            }
+            // điểm trong suốt mượn màu điểm gần nhất → mipmap không bị viền đen quanh hình
+            BleedTransparent(outPx, S);
             tex.SetPixels32(outPx);
-            tex.Apply();
+            tex.Apply(true);
             return tex;
         }
 
@@ -488,7 +524,7 @@ namespace ColorFood.Drawing
                 Dark = Hsv(dh, ds, dv),
                 Light = Hsv(lh, ls, lv),
                 Deep = Hsv(dh, ds, dv * 0.87f),
-                Outline = Hsv(dh, Mathf.Min(1f, ds + 0.05f), dv * 0.85f),
+                Outline = Hsv(dh, Mathf.Min(1f, ds + 0.05f), dv * OutlineDarken),
             };
         }
 
@@ -501,6 +537,82 @@ namespace ColorFood.Drawing
         }
 
         private static Color32 Hsv(float h, float s, float v) => Color.HSVToRGB(h / 360f, Mathf.Clamp01(s), Mathf.Clamp01(v));
+
+        /// <summary>
+        /// Điểm nằm ở ranh giới hai màu (tông khác nhau) → trung bình 3×3 các điểm bên trong hình.
+        /// Chỉ chạm vào dải 1–2 px quanh ranh giới; mảng màu vẫn phẳng.
+        /// </summary>
+        private static void AntiAliasInterior(Color32[] px, bool[] inside, int S)
+        {
+            var src = (Color32[])px.Clone();
+            for (int y = 1; y < S - 1; y++)
+                for (int x = 1; x < S - 1; x++)
+                {
+                    int i = y * S + x;
+                    if (!inside[i]) continue;
+                    Color32 c0 = src[i];
+                    bool edge = false;
+                    for (int dy = -1; dy <= 1 && !edge; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            int j = i + dy * S + dx;
+                            if (!inside[j]) continue;
+                            Color32 c = src[j];
+                            if (c.r != c0.r || c.g != c0.g || c.b != c0.b) { edge = true; break; }
+                        }
+                    if (!edge) continue;
+                    int r = 0, g = 0, b = 0, cnt = 0;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            int j = i + dy * S + dx;
+                            if (!inside[j]) continue;
+                            r += src[j].r; g += src[j].g; b += src[j].b; cnt++;
+                        }
+                    px[i] = new Color32((byte)(r / cnt), (byte)(g / cnt), (byte)(b / cnt), c0.a);
+                }
+        }
+
+        /// <summary>Điểm alpha = 0 lấy màu (RGB) của điểm có màu gần nhất, alpha giữ 0.</summary>
+        private static void BleedTransparent(Color32[] px, int S)
+        {
+            int N = S * S;
+            var done = new bool[N];
+            var queue = new Queue<int>();
+            for (int i = 0; i < N; i++)
+                if (px[i].a > 0) { done[i] = true; queue.Enqueue(i); }
+            while (queue.Count > 0)
+            {
+                int q = queue.Dequeue();
+                int x = q % S, y = q / S;
+                Color32 c = px[q];
+                if (x > 0) Visit(q - 1); if (x < S - 1) Visit(q + 1);
+                if (y > 0) Visit(q - S); if (y < S - 1) Visit(q + S);
+
+                void Visit(int j)
+                {
+                    if (done[j]) return;
+                    done[j] = true;
+                    px[j] = new Color32(c.r, c.g, c.b, 0);
+                    queue.Enqueue(j);
+                }
+            }
+        }
+
+        /// <summary>Màu của điểm bên trong hình gần nhất (tìm trong bán kính 4 px).</summary>
+        private static Color32 NearestInside(int i, int S, bool[] inside, Color32[] px, Color32 fallback)
+        {
+            int x = i % S, y = i / S, best = -1, bestD = int.MaxValue;
+            for (int dy = -4; dy <= 4; dy++)
+                for (int dx = -4; dx <= 4; dx++)
+                {
+                    int nx = x + dx, ny = y + dy;
+                    if (nx < 0 || ny < 0 || nx >= S || ny >= S) continue;
+                    int j = ny * S + nx, d = dx * dx + dy * dy;
+                    if (inside[j] && d < bestD) { bestD = d; best = j; }
+                }
+            return best >= 0 ? px[best] : fallback;
+        }
 
         /// <summary>Bộ phận nào nằm trước ở chỗ hai bộ phận chạm nhau.</summary>
         private static int Front(int a, int b, List<PartInfo> parts)

@@ -19,7 +19,7 @@ public class OrderTicket : MonoBehaviour
     [SerializeField] private Color red = new Color(0.85f, 0.05f, 0.05f);
     [SerializeField] private float fadeDuration = 0.3f;
 
-    public RectTransform Rect { get; private set;  }
+    public RectTransform Rect { get; private set; }
     public bool IsLeaving { get; private set; }
     public bool PatiencePaused { get; set; }
     public bool PatienceStarted { get; set; }   // OrderRail bật khi thẻ đã vào hẳn màn hình
@@ -31,6 +31,27 @@ public class OrderTicket : MonoBehaviour
 
     private float _remaining;
     private CanvasGroup _group;
+    private OrderTicket _source;   // khác null = đây là BẢN SAO, thanh kiên nhẫn chạy theo thẻ này
+
+    public float PatienceDuration => patienceDuration;
+
+    /// <summary>
+    /// Biến thẻ này thành bản sao của source (dùng cho OrderImage trong màn vẽ): cùng món,
+    /// thanh kiên nhẫn chạy theo source, không tự đếm giờ và không tự xóa.
+    /// </summary>
+    public void Mirror(OrderTicket source)
+    {
+        _source = source;
+        Setup(source.Dish, source.PatienceDuration);
+        SyncFromSource();
+    }
+
+    private void SyncFromSource()
+    {
+        if (_source == null) return;
+        _remaining = _source.Patience01 * patienceDuration;
+        UpdateBar();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -54,6 +75,7 @@ public class OrderTicket : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        if (_source != null) { SyncFromSource(); return; }   // bản sao: chỉ chạy theo thẻ thật
         if (IsLeaving || PatiencePaused || !PatienceStarted) return;
         _remaining -= Time.deltaTime;
         if (_remaining <= 0f)
@@ -73,7 +95,20 @@ public class OrderTicket : MonoBehaviour
         patienceFill.fillAmount = p;
         patienceFill.color = p < redBelow ? red : (p < yellowBelow ? yellow : green);
     }
-    /// <summary>Xóa thẻ (mờ dần). Sau này gọi thêm khi giao món xong.</summary>
+    /// <summary>Đã giao đúng món cho thẻ này (gọi trước khi thẻ mờ đi).</summary>
+    public event Action<OrderTicket> Completed;
+    public bool IsCompleted { get; private set; }
+
+    /// <summary>Giao món xong: thẻ mờ dần rồi biến mất.</summary>
+    public void Complete()
+    {
+        if (IsLeaving) return;
+        IsCompleted = true;
+        Completed?.Invoke(this);
+        RemoveOrder();
+    }
+
+    /// <summary>Xóa thẻ (mờ dần): hết kiên nhẫn hoặc đã giao món.</summary>
     public void RemoveOrder()
     {
         if (IsLeaving) return;

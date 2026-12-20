@@ -24,6 +24,31 @@ public class OrderRail : MonoBehaviour
     private float _timer;
     private bool _patiencePaused;
 
+    /// <summary>Các món khách có thể gọi — cũng là các công thức nồi / chảo dùng để nhận món.</summary>
+    public IReadOnlyList<RecipeDefinition> Dishes => dishes ?? new RecipeDefinition[0];
+
+    /// <summary>Thẻ đơn (còn đang chờ) nằm dưới điểm màn hình này, null nếu không có.</summary>
+    public OrderTicket TicketUnder(Vector2 screen)
+    {
+        foreach (OrderTicket t in _tickets)
+            if (t != null && !t.IsLeaving && KitchenUi.Contains(t.Rect, screen)) return t;
+        return null;
+    }
+
+    /// <summary>Prefab thẻ đơn (OrderPreview dùng để sinh bản sao).</summary>
+    public OrderTicket TicketPrefab => ticketPrefab;
+
+    /// <summary>Thẻ đơn CŨ NHẤT còn đang chờ (bỏ qua thẻ đang mờ dần vì hết kiên nhẫn). null = chưa có đơn.</summary>
+    public OrderTicket Oldest
+    {
+        get
+        {
+            foreach (OrderTicket t in _tickets)
+                if (t != null && !t.IsLeaving) return t;
+            return null;
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -95,9 +120,12 @@ public class OrderRail : MonoBehaviour
         return valid.Count > 0 ? valid[Random.Range(0, valid.Count)] : null;
     }
 
-    private void OnTicketClicked(OrderTicket t)
+    private void OnTicketClicked(OrderTicket t) => ShowDish(t);
+
+    /// <summary>Mở popup xem món của thẻ (dùng cho cả bản sao trong OrderImage).</summary>
+    public void ShowDish(OrderTicket t)
     {
-        if (dishPopup != null && t.Dish != null) dishPopup.Show(t.Dish);
+        if (dishPopup != null && t != null && t.Dish != null) dishPopup.Show(t.Dish);
     }
     private void OnTicketRemoved(OrderTicket t)
     {

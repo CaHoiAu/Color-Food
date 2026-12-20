@@ -1834,9 +1834,6 @@ MonoBehaviour:
   - name: body
     colors:
     - red
-    - dark red
-    - pink
-    - orange
     block: 0
     onTopOf: 
     detail: 0
@@ -1847,7 +1844,7 @@ MonoBehaviour:
     - dark green
     - light green
     block: 4
-    onTopOf: body
+    onTopOf: 
     detail: 0
     flatHighlight: 0
   shapeMaxDistance: 1.009

@@ -41,6 +41,7 @@ public class DrawingPanel : MonoBehaviour
         public bool Passed;
         public Texture2D Image;    // dạng hoàn thiện nếu đạt, nét sáp nếu chưa đạt
         public Rect Uv;            // khung chứa hình trong Image (cho hình thu nhỏ)
+        public int Seed;           // vị trí / góc xoay cố định khi nằm trong giỏ, nồi (KitchenBasket gán)
     }
 
     [Header("Tham chiếu (để trống = tự tìm theo tên)")]
@@ -81,11 +82,11 @@ public class DrawingPanel : MonoBehaviour
     /// <summary>Gọi khi một nguyên liệu được cho vào giỏ.</summary>
     public event Action<BasketItem> AddedToBasket;
 
-    public IReadOnlyList<BasketItem> Basket => _basket;
+    /// <summary>Giỏ dùng chung với Basket ở Counter (xem KitchenBasket).</summary>
+    public IReadOnlyList<BasketItem> Basket => KitchenBasket.Items;
     public IngredientTemplate Target { get; private set; }
     public bool IsJudging => _result != null;
 
-    private readonly List<BasketItem> _basket = new List<BasketItem>();
     private List<IngredientTemplate> _pool = new List<IngredientTemplate>();
     private int _brush = -1;
 
@@ -115,6 +116,10 @@ public class DrawingPanel : MonoBehaviour
         if (submitButton == null) submitButton = FindButton("SubmitButton");
         if (basket == null) basket = FindChild(transform, "Basket") as RectTransform;
         if (bin == null) bin = FindChild(transform, "Bin") as RectTransform;
+        // OrderImage hiện đơn cũ nhất trên OrderRail
+        Transform orderImage = FindChild(transform, "OrderImage");
+        if (orderImage != null && orderImage.GetComponent<OrderPreview>() == null)
+            orderImage.gameObject.AddComponent<OrderPreview>();
         if (brushButtons.Count == 0)
         {
             Transform sizes = FindChild(transform, "BrushSize");
@@ -146,7 +151,12 @@ public class DrawingPanel : MonoBehaviour
 
         _drag = canvas.GetComponent<CanvasDragSource>();
         if (_drag == null) _drag = canvas.gameObject.AddComponent<CanvasDragSource>();
-        if (basket != null) _drag.Targets.Add(basket);
+        if (basket != null)
+        {
+            _drag.Targets.Add(basket);
+            // giỏ hiện các món đang có (chung với giỏ ở Counter)
+            if (basket.GetComponent<BasketView>() == null) basket.gameObject.AddComponent<BasketView>();
+        }
         if (bin != null) _drag.Targets.Add(bin);
         _drag.Dropped += OnDropped;
         if (basket == null)
@@ -168,7 +178,6 @@ public class DrawingPanel : MonoBehaviour
         if (canvas != null) canvas.Changed -= RefreshButtons;
         if (_drag != null) _drag.Dropped -= OnDropped;
         if (_shown != null) Destroy(_shown);
-        foreach (var b in _basket) if (b.Image != null) Destroy(b.Image);
     }
 
     private void OnDisable()
@@ -301,7 +310,10 @@ public class DrawingPanel : MonoBehaviour
         else _shown = canvas.CaptureTexture();   // chưa đạt: giữ nguyên nét sáp
         canvas.InputEnabled = false;
 
-        // Nguyên liệu nằm trên canvas, chờ người chơi kéo vào giỏ
+        // Nguyên liệu nằm trên canvas, chờ người chơi kéo vào giỏ. Nhấc lên thì thu nhỏ còn
+        // đúng cỡ một món trong giỏ.
+        _drag.ContentUv = _shownUv;
+        _drag.ShrinkSize = BasketItemSizeInRoot();
         _drag.Enabled = true;
 
         Debug.Log($"[DrawingPanel] {target.DisplayNameOrId}{(Target == null ? " (tự nhận)" : "")}: {r.Total:P0} " +
@@ -340,8 +352,8 @@ public class DrawingPanel : MonoBehaviour
             Uv = _shownUv
         };
         _shown = null;   // ảnh giờ thuộc về giỏ
-        _basket.Add(item);
-        Debug.Log($"[DrawingPanel] Giỏ: +{_judged.DisplayNameOrId} ({(_passed ? "đạt" : "chưa đạt")}), có {_basket.Count} nguyên liệu.");
+        KitchenBasket.Add(item);
+        Debug.Log($"[DrawingPanel] Giỏ: +{_judged.DisplayNameOrId} ({(_passed ? "đạt" : "chưa đạt")}), có {KitchenBasket.Items.Count} nguyên liệu.");
         AddedToBasket?.Invoke(item);
         EndJudging();
     }
@@ -361,10 +373,18 @@ public class DrawingPanel : MonoBehaviour
     }
 
     /// <summary>Lấy nguyên liệu ra khỏi giỏ (vd sau khi đã nấu).</summary>
-    public void ClearBasket()
+    public void ClearBasket() => KitchenBasket.Clear();
+
+    /// <summary>Cạnh một món trong giỏ, tính theo đơn vị của Canvas gốc (cỡ hình khi kéo).</summary>
+    private float BasketItemSizeInRoot()
     {
-        foreach (var b in _basket) if (b.Image != null) Destroy(b.Image);
-        _basket.Clear();
+        if (basket == null) return 0f;
+        var view = basket.GetComponent<BasketView>();
+        float side = view != null ? view.Pile.ItemSide : Mathf.Min(basket.rect.width, basket.rect.height) * 0.45f;
+        Canvas c = basket.GetComponentInParent<Canvas>();
+        if (c == null) return side;
+        float rootScale = c.rootCanvas.transform.lossyScale.x;
+        return rootScale > 0f ? side * basket.lossyScale.x / rootScale : side;
     }
 
     // ------------------------------------------------------------------
