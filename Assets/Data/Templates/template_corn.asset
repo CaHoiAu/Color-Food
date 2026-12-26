@@ -1,0 +1,3396 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b8fbba6dac0f0248a344117542db40f, type: 3}
+  m_Name: template_corn
+  m_EditorClassIdentifier: 
+  ingredientId: corn
+  displayName: Corn
+  icon: {fileID: -6521346793507321066, guid: 34e9e3ee885c0c84d9aa7240ae133f23, type: 3}
+  shapeType: 6
+  unlockLevel: 1
+  stepsImage: {fileID: 21300000, guid: 64da31a2b777bea4ebeeadb37e0db8a7, type: 3}
+  passExample: {fileID: 0}
+  failExample: {fileID: 21300000, guid: 588ea8bbb52282d49bda8c7e233acefc, type: 3}
+  colors: []
+  maxDistance: 0.12
+  rawPoints:
+  - X: 203
+    Y: 131
+    StrokeID: 0
+    ColorID: 1
+  - X: 202
+    Y: 133
+    StrokeID: 0
+    ColorID: 1
+  - X: 202
+    Y: 136
+    StrokeID: 0
+    ColorID: 1
+  - X: 201
+    Y: 138
+    StrokeID: 0
+    ColorID: 1
+  - X: 199
+    Y: 145
+    StrokeID: 0
+    ColorID: 1
+  - X: 196
+    Y: 150
+    StrokeID: 0
+    ColorID: 1
+  - X: 193
+    Y: 158
+    StrokeID: 0
+    ColorID: 1
+  - X: 182
+    Y: 179
+    StrokeID: 0
+    ColorID: 1
+  - X: 170
+    Y: 197
+    StrokeID: 0
+    ColorID: 1
+  - X: 163
+    Y: 210
+    StrokeID: 0
+    ColorID: 1
+  - X: 154
+    Y: 222
+    StrokeID: 0
+    ColorID: 1
+  - X: 148
+    Y: 232
+    StrokeID: 0
+    ColorID: 1
+  - X: 138
+    Y: 242
+    StrokeID: 0
+    ColorID: 1
+  - X: 131
+    Y: 248
+    StrokeID: 0
+    ColorID: 1
+  - X: 124
+    Y: 252
+    StrokeID: 0
+    ColorID: 1
+  - X: 115
+    Y: 255
+    StrokeID: 0
+    ColorID: 1
+  - X: 103
+    Y: 259
+    StrokeID: 0
+    ColorID: 1
+  - X: 96
+    Y: 260
+    StrokeID: 0
+    ColorID: 1
+  - X: 93
+    Y: 259
+    StrokeID: 0
+    ColorID: 1
+  - X: 93
+    Y: 254
+    StrokeID: 0
+    ColorID: 1
+  - X: 93
+    Y: 249
+    StrokeID: 0
+    ColorID: 1
+  - X: 93
+    Y: 244
+    StrokeID: 0
+    ColorID: 1
+  - X: 94
+    Y: 238
+    StrokeID: 0
+    ColorID: 1
+  - X: 97
+    Y: 222
+    StrokeID: 0
+    ColorID: 1
+  - X: 101
+    Y: 205
+    StrokeID: 0
+    ColorID: 1
+  - X: 106
+    Y: 190
+    StrokeID: 0
+    ColorID: 1
+  - X: 111
+    Y: 177
+    StrokeID: 0
+    ColorID: 1
+  - X: 119
+    Y: 165
+    StrokeID: 0
+    ColorID: 1
+  - X: 127
+    Y: 154
+    StrokeID: 0
+    ColorID: 1
+  - X: 135
+    Y: 145
+    StrokeID: 0
+    ColorID: 1
+  - X: 143
+    Y: 137
+    StrokeID: 0
+    ColorID: 1
+  - X: 153
+    Y: 130
+    StrokeID: 0
+    ColorID: 1
+  - X: 164
+    Y: 125
+    StrokeID: 0
+    ColorID: 1
+  - X: 175
+    Y: 121
+    StrokeID: 0
+    ColorID: 1
+  - X: 188
+    Y: 116
+    StrokeID: 0
+    ColorID: 1
+  - X: 198
+    Y: 113
+    StrokeID: 0
+    ColorID: 1
+  - X: 201
+    Y: 112
+    StrokeID: 0
+    ColorID: 1
+  - X: 203
+    Y: 113
+    StrokeID: 0
+    ColorID: 1
+  - X: 205
+    Y: 115
+    StrokeID: 0
+    ColorID: 1
+  - X: 207
+    Y: 121
+    StrokeID: 0
+    ColorID: 1
+  - X: 207
+    Y: 127
+    StrokeID: 0
+    ColorID: 1
+  - X: 209
+    Y: 130
+    StrokeID: 1
+    ColorID: 1
+  - X: 209
+    Y: 134
+    StrokeID: 1
+    ColorID: 1
+  - X: 209
+    Y: 137
+    StrokeID: 1
+    ColorID: 1
+  - X: 210
+    Y: 146
+    StrokeID: 1
+    ColorID: 1
+  - X: 212
+    Y: 156
+    StrokeID: 1
+    ColorID: 1
+  - X: 218
+    Y: 177
+    StrokeID: 1
+    ColorID: 1
+  - X: 228
+    Y: 196
+    StrokeID: 1
+    ColorID: 1
+  - X: 238
+    Y: 213
+    StrokeID: 1
+    ColorID: 1
+  - X: 249
+    Y: 227
+    StrokeID: 1
+    ColorID: 1
+  - X: 261
+    Y: 239
+    StrokeID: 1
+    ColorID: 1
+  - X: 273
+    Y: 250
+    StrokeID: 1
+    ColorID: 1
+  - X: 284
+    Y: 256
+    StrokeID: 1
+    ColorID: 1
+  - X: 291
+    Y: 259
+    StrokeID: 1
+    ColorID: 1
+  - X: 294
+    Y: 261
+    StrokeID: 1
+    ColorID: 1
+  - X: 294
+    Y: 256
+    StrokeID: 1
+    ColorID: 1
+  - X: 295
+    Y: 247
+    StrokeID: 1
+    ColorID: 1
+  - X: 295
+    Y: 243
+    StrokeID: 1
+    ColorID: 1
+  - X: 296
+    Y: 232
+    StrokeID: 1
+    ColorID: 1
+  - X: 296
+    Y: 218
+    StrokeID: 1
+    ColorID: 1
+  - X: 296
+    Y: 211
+    StrokeID: 1
+    ColorID: 1
+  - X: 295
+    Y: 192
+    StrokeID: 1
+    ColorID: 1
+  - X: 290
+    Y: 176
+    StrokeID: 1
+    ColorID: 1
+  - X: 280
+    Y: 157
+    StrokeID: 1
+    ColorID: 1
+  - X: 272
+    Y: 143
+    StrokeID: 1
+    ColorID: 1
+  - X: 263
+    Y: 132
+    StrokeID: 1
+    ColorID: 1
+  - X: 252
+    Y: 123
+    StrokeID: 1
+    ColorID: 1
+  - X: 243
+    Y: 117
+    StrokeID: 1
+    ColorID: 1
+  - X: 232
+    Y: 112
+    StrokeID: 1
+    ColorID: 1
+  - X: 220
+    Y: 110
+    StrokeID: 1
+    ColorID: 1
+  - X: 210
+    Y: 110
+    StrokeID: 1
+    ColorID: 1
+  - X: 206
+    Y: 111
+    StrokeID: 1
+    ColorID: 1
+  - X: 203
+    Y: 111
+    StrokeID: 1
+    ColorID: 1
+  - X: 180
+    Y: 120
+    StrokeID: 2
+    ColorID: 1
+  - X: 181
+    Y: 118
+    StrokeID: 2
+    ColorID: 1
+  - X: 182
+    Y: 116
+    StrokeID: 2
+    ColorID: 1
+  - X: 182
+    Y: 113
+    StrokeID: 2
+    ColorID: 1
+  - X: 183
+    Y: 110
+    StrokeID: 2
+    ColorID: 1
+  - X: 183
+    Y: 103
+    StrokeID: 2
+    ColorID: 1
+  - X: 183
+    Y: 91
+    StrokeID: 2
+    ColorID: 1
+  - X: 184
+    Y: 80
+    StrokeID: 2
+    ColorID: 1
+  - X: 187
+    Y: 76
+    StrokeID: 2
+    ColorID: 1
+  - X: 197
+    Y: 74
+    StrokeID: 2
+    ColorID: 1
+  - X: 208
+    Y: 74
+    StrokeID: 2
+    ColorID: 1
+  - X: 219
+    Y: 73
+    StrokeID: 2
+    ColorID: 1
+  - X: 223
+    Y: 74
+    StrokeID: 2
+    ColorID: 1
+  - X: 224
+    Y: 82
+    StrokeID: 2
+    ColorID: 1
+  - X: 222
+    Y: 98
+    StrokeID: 2
+    ColorID: 1
+  - X: 221
+    Y: 105
+    StrokeID: 2
+    ColorID: 1
+  - X: 220
+    Y: 109
+    StrokeID: 2
+    ColorID: 1
+  - X: 146
+    Y: 239
+    StrokeID: 3
+    ColorID: 3
+  - X: 147
+    Y: 243
+    StrokeID: 3
+    ColorID: 3
+  - X: 147
+    Y: 246
+    StrokeID: 3
+    ColorID: 3
+  - X: 147
+    Y: 253
+    StrokeID: 3
+    ColorID: 3
+  - X: 148
+    Y: 259
+    StrokeID: 3
+    ColorID: 3
+  - X: 148
+    Y: 264
+    StrokeID: 3
+    ColorID: 3
+  - X: 149
+    Y: 276
+    StrokeID: 3
+    ColorID: 3
+  - X: 151
+    Y: 288
+    StrokeID: 3
+    ColorID: 3
+  - X: 153
+    Y: 295
+    StrokeID: 3
+    ColorID: 3
+  - X: 156
+    Y: 301
+    StrokeID: 3
+    ColorID: 3
+  - X: 160
+    Y: 310
+    StrokeID: 3
+    ColorID: 3
+  - X: 165
+    Y: 319
+    StrokeID: 3
+    ColorID: 3
+  - X: 170
+    Y: 327
+    StrokeID: 3
+    ColorID: 3
+  - X: 176
+    Y: 334
+    StrokeID: 3
+    ColorID: 3
+  - X: 180
+    Y: 340
+    StrokeID: 3
+    ColorID: 3
+  - X: 185
+    Y: 346
+    StrokeID: 3
+    ColorID: 3
+  - X: 189
+    Y: 350
+    StrokeID: 3
+    ColorID: 3
+  - X: 194
+    Y: 355
+    StrokeID: 3
+    ColorID: 3
+  - X: 198
+    Y: 360
+    StrokeID: 3
+    ColorID: 3
+  - X: 203
+    Y: 363
+    StrokeID: 3
+    ColorID: 3
+  - X: 209
+    Y: 364
+    StrokeID: 3
+    ColorID: 3
+  - X: 214
+    Y: 363
+    StrokeID: 3
+    ColorID: 3
+  - X: 220
+    Y: 359
+    StrokeID: 3
+    ColorID: 3
+  - X: 226
+    Y: 354
+    StrokeID: 3
+    ColorID: 3
+  - X: 232
+    Y: 347
+    StrokeID: 3
+    ColorID: 3
+  - X: 238
+    Y: 338
+    StrokeID: 3
+    ColorID: 3
+  - X: 243
+    Y: 329
+    StrokeID: 3
+    ColorID: 3
+  - X: 248
+    Y: 320
+    StrokeID: 3
+    ColorID: 3
+  - X: 253
+    Y: 311
+    StrokeID: 3
+    ColorID: 3
+  - X: 256
+    Y: 301
+    StrokeID: 3
+    ColorID: 3
+  - X: 259
+    Y: 287
+    StrokeID: 3
+    ColorID: 3
+  - X: 260
+    Y: 282
+    StrokeID: 3
+    ColorID: 3
+  - X: 263
+    Y: 273
+    StrokeID: 3
+    ColorID: 3
+  - X: 266
+    Y: 265
+    StrokeID: 3
+    ColorID: 3
+  - X: 267
+    Y: 259
+    StrokeID: 3
+    ColorID: 3
+  - X: 267
+    Y: 255
+    StrokeID: 3
+    ColorID: 3
+  - X: 268
+    Y: 253
+    StrokeID: 3
+    ColorID: 3
+  - X: 268
+    Y: 250
+    StrokeID: 3
+    ColorID: 3
+  - X: 155
+    Y: 302
+    StrokeID: 4
+    ColorID: 2
+  - X: 155
+    Y: 298
+    StrokeID: 4
+    ColorID: 2
+  - X: 155
+    Y: 289
+    StrokeID: 4
+    ColorID: 2
+  - X: 156
+    Y: 283
+    StrokeID: 4
+    ColorID: 2
+  - X: 155
+    Y: 274
+    StrokeID: 4
+    ColorID: 2
+  - X: 156
+    Y: 263
+    StrokeID: 4
+    ColorID: 2
+  - X: 156
+    Y: 255
+    StrokeID: 4
+    ColorID: 2
+  - X: 157
+    Y: 248
+    StrokeID: 4
+    ColorID: 2
+  - X: 157
+    Y: 242
+    StrokeID: 4
+    ColorID: 2
+  - X: 157
+    Y: 237
+    StrokeID: 4
+    ColorID: 2
+  - X: 157
+    Y: 231
+    StrokeID: 4
+    ColorID: 2
+  - X: 158
+    Y: 227
+    StrokeID: 4
+    ColorID: 2
+  - X: 158
+    Y: 223
+    StrokeID: 4
+    ColorID: 2
+  - X: 158
+    Y: 220
+    StrokeID: 4
+    ColorID: 2
+  - X: 170
+    Y: 330
+    StrokeID: 5
+    ColorID: 2
+  - X: 170
+    Y: 327
+    StrokeID: 5
+    ColorID: 2
+  - X: 171
+    Y: 320
+    StrokeID: 5
+    ColorID: 2
+  - X: 172
+    Y: 314
+    StrokeID: 5
+    ColorID: 2
+  - X: 172
+    Y: 308
+    StrokeID: 5
+    ColorID: 2
+  - X: 172
+    Y: 295
+    StrokeID: 5
+    ColorID: 2
+  - X: 173
+    Y: 284
+    StrokeID: 5
+    ColorID: 2
+  - X: 174
+    Y: 272
+    StrokeID: 5
+    ColorID: 2
+  - X: 175
+    Y: 262
+    StrokeID: 5
+    ColorID: 2
+  - X: 176
+    Y: 253
+    StrokeID: 5
+    ColorID: 2
+  - X: 177
+    Y: 243
+    StrokeID: 5
+    ColorID: 2
+  - X: 177
+    Y: 236
+    StrokeID: 5
+    ColorID: 2
+  - X: 177
+    Y: 228
+    StrokeID: 5
+    ColorID: 2
+  - X: 177
+    Y: 220
+    StrokeID: 5
+    ColorID: 2
+  - X: 177
+    Y: 212
+    StrokeID: 5
+    ColorID: 2
+  - X: 177
+    Y: 203
+    StrokeID: 5
+    ColorID: 2
+  - X: 178
+    Y: 197
+    StrokeID: 5
+    ColorID: 2
+  - X: 178
+    Y: 192
+    StrokeID: 5
+    ColorID: 2
+  - X: 179
+    Y: 190
+    StrokeID: 5
+    ColorID: 2
+  - X: 186
+    Y: 349
+    StrokeID: 6
+    ColorID: 2
+  - X: 186
+    Y: 345
+    StrokeID: 6
+    ColorID: 2
+  - X: 187
+    Y: 337
+    StrokeID: 6
+    ColorID: 2
+  - X: 187
+    Y: 328
+    StrokeID: 6
+    ColorID: 2
+  - X: 188
+    Y: 322
+    StrokeID: 6
+    ColorID: 2
+  - X: 189
+    Y: 298
+    StrokeID: 6
+    ColorID: 2
+  - X: 191
+    Y: 280
+    StrokeID: 6
+    ColorID: 2
+  - X: 192
+    Y: 264
+    StrokeID: 6
+    ColorID: 2
+  - X: 193
+    Y: 248
+    StrokeID: 6
+    ColorID: 2
+  - X: 194
+    Y: 232
+    StrokeID: 6
+    ColorID: 2
+  - X: 196
+    Y: 217
+    StrokeID: 6
+    ColorID: 2
+  - X: 197
+    Y: 205
+    StrokeID: 6
+    ColorID: 2
+  - X: 198
+    Y: 192
+    StrokeID: 6
+    ColorID: 2
+  - X: 198
+    Y: 178
+    StrokeID: 6
+    ColorID: 2
+  - X: 199
+    Y: 169
+    StrokeID: 6
+    ColorID: 2
+  - X: 199
+    Y: 159
+    StrokeID: 6
+    ColorID: 2
+  - X: 200
+    Y: 153
+    StrokeID: 6
+    ColorID: 2
+  - X: 200
+    Y: 150
+    StrokeID: 6
+    ColorID: 2
+  - X: 208
+    Y: 366
+    StrokeID: 7
+    ColorID: 2
+  - X: 208
+    Y: 363
+    StrokeID: 7
+    ColorID: 2
+  - X: 208
+    Y: 359
+    StrokeID: 7
+    ColorID: 2
+  - X: 209
+    Y: 353
+    StrokeID: 7
+    ColorID: 2
+  - X: 209
+    Y: 344
+    StrokeID: 7
+    ColorID: 2
+  - X: 210
+    Y: 336
+    StrokeID: 7
+    ColorID: 2
+  - X: 210
+    Y: 330
+    StrokeID: 7
+    ColorID: 2
+  - X: 211
+    Y: 313
+    StrokeID: 7
+    ColorID: 2
+  - X: 211
+    Y: 293
+    StrokeID: 7
+    ColorID: 2
+  - X: 212
+    Y: 277
+    StrokeID: 7
+    ColorID: 2
+  - X: 213
+    Y: 263
+    StrokeID: 7
+    ColorID: 2
+  - X: 214
+    Y: 249
+    StrokeID: 7
+    ColorID: 2
+  - X: 215
+    Y: 238
+    StrokeID: 7
+    ColorID: 2
+  - X: 215
+    Y: 226
+    StrokeID: 7
+    ColorID: 2
+  - X: 216
+    Y: 219
+    StrokeID: 7
+    ColorID: 2
+  - X: 216
+    Y: 212
+    StrokeID: 7
+    ColorID: 2
+  - X: 216
+    Y: 207
+    StrokeID: 7
+    ColorID: 2
+  - X: 216
+    Y: 200
+    StrokeID: 7
+    ColorID: 2
+  - X: 217
+    Y: 195
+    StrokeID: 7
+    ColorID: 2
+  - X: 217
+    Y: 192
+    StrokeID: 7
+    ColorID: 2
+  - X: 217
+    Y: 188
+    StrokeID: 7
+    ColorID: 2
+  - X: 217
+    Y: 184
+    StrokeID: 7
+    ColorID: 2
+  - X: 233
+    Y: 348
+    StrokeID: 8
+    ColorID: 2
+  - X: 235
+    Y: 340
+    StrokeID: 8
+    ColorID: 2
+  - X: 236
+    Y: 336
+    StrokeID: 8
+    ColorID: 2
+  - X: 237
+    Y: 327
+    StrokeID: 8
+    ColorID: 2
+  - X: 237
+    Y: 322
+    StrokeID: 8
+    ColorID: 2
+  - X: 238
+    Y: 311
+    StrokeID: 8
+    ColorID: 2
+  - X: 239
+    Y: 291
+    StrokeID: 8
+    ColorID: 2
+  - X: 240
+    Y: 273
+    StrokeID: 8
+    ColorID: 2
+  - X: 241
+    Y: 259
+    StrokeID: 8
+    ColorID: 2
+  - X: 242
+    Y: 247
+    StrokeID: 8
+    ColorID: 2
+  - X: 243
+    Y: 239
+    StrokeID: 8
+    ColorID: 2
+  - X: 243
+    Y: 234
+    StrokeID: 8
+    ColorID: 2
+  - X: 243
+    Y: 230
+    StrokeID: 8
+    ColorID: 2
+  - X: 243
+    Y: 227
+    StrokeID: 8
+    ColorID: 2
+  - X: 258
+    Y: 304
+    StrokeID: 9
+    ColorID: 2
+  - X: 258
+    Y: 300
+    StrokeID: 9
+    ColorID: 2
+  - X: 258
+    Y: 296
+    StrokeID: 9
+    ColorID: 2
+  - X: 258
+    Y: 290
+    StrokeID: 9
+    ColorID: 2
+  - X: 259
+    Y: 284
+    StrokeID: 9
+    ColorID: 2
+  - X: 259
+    Y: 279
+    StrokeID: 9
+    ColorID: 2
+  - X: 259
+    Y: 266
+    StrokeID: 9
+    ColorID: 2
+  - X: 260
+    Y: 257
+    StrokeID: 9
+    ColorID: 2
+  - X: 260
+    Y: 249
+    StrokeID: 9
+    ColorID: 2
+  - X: 261
+    Y: 247
+    StrokeID: 9
+    ColorID: 2
+  - X: 187
+    Y: 354
+    StrokeID: 10
+    ColorID: 2
+  - X: 189
+    Y: 352
+    StrokeID: 10
+    ColorID: 2
+  - X: 192
+    Y: 351
+    StrokeID: 10
+    ColorID: 2
+  - X: 194
+    Y: 350
+    StrokeID: 10
+    ColorID: 2
+  - X: 199
+    Y: 349
+    StrokeID: 10
+    ColorID: 2
+  - X: 209
+    Y: 348
+    StrokeID: 10
+    ColorID: 2
+  - X: 218
+    Y: 349
+    StrokeID: 10
+    ColorID: 2
+  - X: 225
+    Y: 350
+    StrokeID: 10
+    ColorID: 2
+  - X: 232
+    Y: 351
+    StrokeID: 10
+    ColorID: 2
+  - X: 235
+    Y: 351
+    StrokeID: 10
+    ColorID: 2
+  - X: 169
+    Y: 331
+    StrokeID: 11
+    ColorID: 2
+  - X: 172
+    Y: 331
+    StrokeID: 11
+    ColorID: 2
+  - X: 180
+    Y: 331
+    StrokeID: 11
+    ColorID: 2
+  - X: 184
+    Y: 332
+    StrokeID: 11
+    ColorID: 2
+  - X: 198
+    Y: 333
+    StrokeID: 11
+    ColorID: 2
+  - X: 208
+    Y: 334
+    StrokeID: 11
+    ColorID: 2
+  - X: 216
+    Y: 335
+    StrokeID: 11
+    ColorID: 2
+  - X: 226
+    Y: 335
+    StrokeID: 11
+    ColorID: 2
+  - X: 232
+    Y: 335
+    StrokeID: 11
+    ColorID: 2
+  - X: 238
+    Y: 335
+    StrokeID: 11
+    ColorID: 2
+  - X: 242
+    Y: 335
+    StrokeID: 11
+    ColorID: 2
+  - X: 157
+    Y: 309
+    StrokeID: 12
+    ColorID: 2
+  - X: 159
+    Y: 310
+    StrokeID: 12
+    ColorID: 2
+  - X: 163
+    Y: 310
+    StrokeID: 12
+    ColorID: 2
+  - X: 166
+    Y: 310
+    StrokeID: 12
+    ColorID: 2
+  - X: 174
+    Y: 310
+    StrokeID: 12
+    ColorID: 2
+  - X: 186
+    Y: 310
+    StrokeID: 12
+    ColorID: 2
+  - X: 196
+    Y: 310
+    StrokeID: 12
+    ColorID: 2
+  - X: 207
+    Y: 311
+    StrokeID: 12
+    ColorID: 2
+  - X: 218
+    Y: 313
+    StrokeID: 12
+    ColorID: 2
+  - X: 228
+    Y: 314
+    StrokeID: 12
+    ColorID: 2
+  - X: 235
+    Y: 315
+    StrokeID: 12
+    ColorID: 2
+  - X: 241
+    Y: 315
+    StrokeID: 12
+    ColorID: 2
+  - X: 247
+    Y: 316
+    StrokeID: 12
+    ColorID: 2
+  - X: 251
+    Y: 317
+    StrokeID: 12
+    ColorID: 2
+  - X: 146
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 149
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 152
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 159
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 164
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 169
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 186
+    Y: 280
+    StrokeID: 13
+    ColorID: 2
+  - X: 198
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 212
+    Y: 281
+    StrokeID: 13
+    ColorID: 2
+  - X: 226
+    Y: 282
+    StrokeID: 13
+    ColorID: 2
+  - X: 235
+    Y: 282
+    StrokeID: 13
+    ColorID: 2
+  - X: 247
+    Y: 283
+    StrokeID: 13
+    ColorID: 2
+  - X: 255
+    Y: 285
+    StrokeID: 13
+    ColorID: 2
+  - X: 260
+    Y: 286
+    StrokeID: 13
+    ColorID: 2
+  - X: 264
+    Y: 287
+    StrokeID: 13
+    ColorID: 2
+  - X: 148
+    Y: 256
+    StrokeID: 14
+    ColorID: 2
+  - X: 152
+    Y: 256
+    StrokeID: 14
+    ColorID: 2
+  - X: 158
+    Y: 256
+    StrokeID: 14
+    ColorID: 2
+  - X: 162
+    Y: 256
+    StrokeID: 14
+    ColorID: 2
+  - X: 167
+    Y: 257
+    StrokeID: 14
+    ColorID: 2
+  - X: 183
+    Y: 259
+    StrokeID: 14
+    ColorID: 2
+  - X: 196
+    Y: 260
+    StrokeID: 14
+    ColorID: 2
+  - X: 210
+    Y: 262
+    StrokeID: 14
+    ColorID: 2
+  - X: 223
+    Y: 263
+    StrokeID: 14
+    ColorID: 2
+  - X: 237
+    Y: 264
+    StrokeID: 14
+    ColorID: 2
+  - X: 249
+    Y: 266
+    StrokeID: 14
+    ColorID: 2
+  - X: 257
+    Y: 267
+    StrokeID: 14
+    ColorID: 2
+  - X: 263
+    Y: 268
+    StrokeID: 14
+    ColorID: 2
+  - X: 270
+    Y: 268
+    StrokeID: 14
+    ColorID: 2
+  - X: 150
+    Y: 236
+    StrokeID: 15
+    ColorID: 2
+  - X: 153
+    Y: 236
+    StrokeID: 15
+    ColorID: 2
+  - X: 155
+    Y: 235
+    StrokeID: 15
+    ColorID: 2
+  - X: 159
+    Y: 236
+    StrokeID: 15
+    ColorID: 2
+  - X: 162
+    Y: 236
+    StrokeID: 15
+    ColorID: 2
+  - X: 166
+    Y: 236
+    StrokeID: 15
+    ColorID: 2
+  - X: 172
+    Y: 237
+    StrokeID: 15
+    ColorID: 2
+  - X: 193
+    Y: 238
+    StrokeID: 15
+    ColorID: 2
+  - X: 226
+    Y: 241
+    StrokeID: 15
+    ColorID: 2
+  - X: 234
+    Y: 242
+    StrokeID: 15
+    ColorID: 2
+  - X: 242
+    Y: 243
+    StrokeID: 15
+    ColorID: 2
+  - X: 248
+    Y: 244
+    StrokeID: 15
+    ColorID: 2
+  - X: 252
+    Y: 245
+    StrokeID: 15
+    ColorID: 2
+  - X: 255
+    Y: 245
+    StrokeID: 15
+    ColorID: 2
+  - X: 164
+    Y: 213
+    StrokeID: 16
+    ColorID: 2
+  - X: 168
+    Y: 214
+    StrokeID: 16
+    ColorID: 2
+  - X: 175
+    Y: 214
+    StrokeID: 16
+    ColorID: 2
+  - X: 178
+    Y: 214
+    StrokeID: 16
+    ColorID: 2
+  - X: 181
+    Y: 215
+    StrokeID: 16
+    ColorID: 2
+  - X: 185
+    Y: 215
+    StrokeID: 16
+    ColorID: 2
+  - X: 198
+    Y: 216
+    StrokeID: 16
+    ColorID: 2
+  - X: 208
+    Y: 216
+    StrokeID: 16
+    ColorID: 2
+  - X: 217
+    Y: 216
+    StrokeID: 16
+    ColorID: 2
+  - X: 225
+    Y: 216
+    StrokeID: 16
+    ColorID: 2
+  - X: 233
+    Y: 216
+    StrokeID: 16
+    ColorID: 2
+  - X: 179
+    Y: 193
+    StrokeID: 17
+    ColorID: 2
+  - X: 182
+    Y: 194
+    StrokeID: 17
+    ColorID: 2
+  - X: 186
+    Y: 194
+    StrokeID: 17
+    ColorID: 2
+  - X: 191
+    Y: 195
+    StrokeID: 17
+    ColorID: 2
+  - X: 194
+    Y: 195
+    StrokeID: 17
+    ColorID: 2
+  - X: 199
+    Y: 195
+    StrokeID: 17
+    ColorID: 2
+  - X: 208
+    Y: 196
+    StrokeID: 17
+    ColorID: 2
+  - X: 216
+    Y: 197
+    StrokeID: 17
+    ColorID: 2
+  - X: 220
+    Y: 197
+    StrokeID: 17
+    ColorID: 2
+  - X: 192
+    Y: 173
+    StrokeID: 18
+    ColorID: 2
+  - X: 195
+    Y: 172
+    StrokeID: 18
+    ColorID: 2
+  - X: 199
+    Y: 173
+    StrokeID: 18
+    ColorID: 2
+  - X: 202
+    Y: 173
+    StrokeID: 18
+    ColorID: 2
+  - X: 207
+    Y: 173
+    StrokeID: 18
+    ColorID: 2
+  - X: 211
+    Y: 173
+    StrokeID: 18
+    ColorID: 2
+  strokeCount: 19
+  extraVariants:
+  - label: 
+    rawPoints:
+    - X: 175
+      Y: 367
+      StrokeID: 0
+      ColorID: 3
+    - X: 171
+      Y: 367
+      StrokeID: 0
+      ColorID: 3
+    - X: 165
+      Y: 366
+      StrokeID: 0
+      ColorID: 3
+    - X: 162
+      Y: 364
+      StrokeID: 0
+      ColorID: 3
+    - X: 155
+      Y: 358
+      StrokeID: 0
+      ColorID: 3
+    - X: 152
+      Y: 353
+      StrokeID: 0
+      ColorID: 3
+    - X: 151
+      Y: 339
+      StrokeID: 0
+      ColorID: 3
+    - X: 149
+      Y: 338
+      StrokeID: 0
+      ColorID: 3
+    - X: 145
+      Y: 335
+      StrokeID: 0
+      ColorID: 3
+    - X: 140
+      Y: 330
+      StrokeID: 0
+      ColorID: 3
+    - X: 138
+      Y: 328
+      StrokeID: 0
+      ColorID: 3
+    - X: 134
+      Y: 320
+      StrokeID: 0
+      ColorID: 3
+    - X: 133
+      Y: 317
+      StrokeID: 0
+      ColorID: 3
+    - X: 132
+      Y: 311
+      StrokeID: 0
+      ColorID: 3
+    - X: 134
+      Y: 304
+      StrokeID: 0
+      ColorID: 3
+    - X: 133
+      Y: 302
+      StrokeID: 0
+      ColorID: 3
+    - X: 131
+      Y: 300
+      StrokeID: 0
+      ColorID: 3
+    - X: 130
+      Y: 298
+      StrokeID: 0
+      ColorID: 3
+    - X: 126
+      Y: 288
+      StrokeID: 0
+      ColorID: 3
+    - X: 126
+      Y: 284
+      StrokeID: 0
+      ColorID: 3
+    - X: 127
+      Y: 275
+      StrokeID: 0
+      ColorID: 3
+    - X: 129
+      Y: 272
+      StrokeID: 0
+      ColorID: 3
+    - X: 130
+      Y: 268
+      StrokeID: 0
+      ColorID: 3
+    - X: 129
+      Y: 265
+      StrokeID: 0
+      ColorID: 3
+    - X: 127
+      Y: 264
+      StrokeID: 0
+      ColorID: 3
+    - X: 122
+      Y: 258
+      StrokeID: 0
+      ColorID: 3
+    - X: 120
+      Y: 249
+      StrokeID: 0
+      ColorID: 3
+    - X: 120
+      Y: 240
+      StrokeID: 0
+      ColorID: 3
+    - X: 121
+      Y: 236
+      StrokeID: 0
+      ColorID: 3
+    - X: 122
+      Y: 234
+      StrokeID: 0
+      ColorID: 3
+    - X: 120
+      Y: 229
+      StrokeID: 0
+      ColorID: 3
+    - X: 118
+      Y: 221
+      StrokeID: 0
+      ColorID: 3
+    - X: 118
+      Y: 217
+      StrokeID: 0
+      ColorID: 3
+    - X: 118
+      Y: 211
+      StrokeID: 0
+      ColorID: 3
+    - X: 119
+      Y: 208
+      StrokeID: 0
+      ColorID: 3
+    - X: 125
+      Y: 198
+      StrokeID: 0
+      ColorID: 3
+    - X: 129
+      Y: 194
+      StrokeID: 0
+      ColorID: 3
+    - X: 130
+      Y: 192
+      StrokeID: 0
+      ColorID: 3
+    - X: 128
+      Y: 185
+      StrokeID: 0
+      ColorID: 3
+    - X: 130
+      Y: 176
+      StrokeID: 0
+      ColorID: 3
+    - X: 133
+      Y: 170
+      StrokeID: 0
+      ColorID: 3
+    - X: 138
+      Y: 163
+      StrokeID: 0
+      ColorID: 3
+    - X: 140
+      Y: 161
+      StrokeID: 0
+      ColorID: 3
+    - X: 146
+      Y: 159
+      StrokeID: 0
+      ColorID: 3
+    - X: 151
+      Y: 159
+      StrokeID: 0
+      ColorID: 3
+    - X: 152
+      Y: 157
+      StrokeID: 0
+      ColorID: 3
+    - X: 153
+      Y: 153
+      StrokeID: 0
+      ColorID: 3
+    - X: 155
+      Y: 150
+      StrokeID: 0
+      ColorID: 3
+    - X: 161
+      Y: 143
+      StrokeID: 0
+      ColorID: 3
+    - X: 164
+      Y: 141
+      StrokeID: 0
+      ColorID: 3
+    - X: 172
+      Y: 139
+      StrokeID: 0
+      ColorID: 3
+    - X: 179
+      Y: 140
+      StrokeID: 0
+      ColorID: 3
+    - X: 186
+      Y: 143
+      StrokeID: 0
+      ColorID: 3
+    - X: 191
+      Y: 145
+      StrokeID: 0
+      ColorID: 3
+    - X: 195
+      Y: 142
+      StrokeID: 0
+      ColorID: 3
+    - X: 199
+      Y: 140
+      StrokeID: 0
+      ColorID: 3
+    - X: 206
+      Y: 138
+      StrokeID: 0
+      ColorID: 3
+    - X: 210
+      Y: 137
+      StrokeID: 0
+      ColorID: 3
+    - X: 224
+      Y: 138
+      StrokeID: 0
+      ColorID: 3
+    - X: 230
+      Y: 142
+      StrokeID: 0
+      ColorID: 3
+    - X: 233
+      Y: 141
+      StrokeID: 0
+      ColorID: 3
+    - X: 235
+      Y: 140
+      StrokeID: 0
+      ColorID: 3
+    - X: 239
+      Y: 138
+      StrokeID: 0
+      ColorID: 3
+    - X: 245
+      Y: 138
+      StrokeID: 0
+      ColorID: 3
+    - X: 249
+      Y: 139
+      StrokeID: 0
+      ColorID: 3
+    - X: 252
+      Y: 141
+      StrokeID: 0
+      ColorID: 3
+    - X: 260
+      Y: 147
+      StrokeID: 0
+      ColorID: 3
+    - X: 269
+      Y: 157
+      StrokeID: 0
+      ColorID: 3
+    - X: 274
+      Y: 171
+      StrokeID: 0
+      ColorID: 3
+    - X: 274
+      Y: 176
+      StrokeID: 0
+      ColorID: 3
+    - X: 272
+      Y: 178
+      StrokeID: 0
+      ColorID: 3
+    - X: 273
+      Y: 182
+      StrokeID: 0
+      ColorID: 3
+    - X: 277
+      Y: 202
+      StrokeID: 0
+      ColorID: 3
+    - X: 279
+      Y: 212
+      StrokeID: 0
+      ColorID: 3
+    - X: 279
+      Y: 215
+      StrokeID: 0
+      ColorID: 3
+    - X: 277
+      Y: 222
+      StrokeID: 0
+      ColorID: 3
+    - X: 275
+      Y: 224
+      StrokeID: 0
+      ColorID: 3
+    - X: 274
+      Y: 226
+      StrokeID: 0
+      ColorID: 3
+    - X: 272
+      Y: 227
+      StrokeID: 0
+      ColorID: 3
+    - X: 273
+      Y: 231
+      StrokeID: 0
+      ColorID: 3
+    - X: 276
+      Y: 235
+      StrokeID: 0
+      ColorID: 3
+    - X: 278
+      Y: 238
+      StrokeID: 0
+      ColorID: 3
+    - X: 282
+      Y: 248
+      StrokeID: 0
+      ColorID: 3
+    - X: 282
+      Y: 251
+      StrokeID: 0
+      ColorID: 3
+    - X: 282
+      Y: 262
+      StrokeID: 0
+      ColorID: 3
+    - X: 280
+      Y: 267
+      StrokeID: 0
+      ColorID: 3
+    - X: 276
+      Y: 275
+      StrokeID: 0
+      ColorID: 3
+    - X: 274
+      Y: 276
+      StrokeID: 0
+      ColorID: 3
+    - X: 271
+      Y: 277
+      StrokeID: 0
+      ColorID: 3
+    - X: 270
+      Y: 281
+      StrokeID: 0
+      ColorID: 3
+    - X: 270
+      Y: 289
+      StrokeID: 0
+      ColorID: 3
+    - X: 267
+      Y: 298
+      StrokeID: 0
+      ColorID: 3
+    - X: 264
+      Y: 304
+      StrokeID: 0
+      ColorID: 3
+    - X: 260
+      Y: 307
+      StrokeID: 0
+      ColorID: 3
+    - X: 262
+      Y: 311
+      StrokeID: 0
+      ColorID: 3
+    - X: 263
+      Y: 316
+      StrokeID: 0
+      ColorID: 3
+    - X: 264
+      Y: 319
+      StrokeID: 0
+      ColorID: 3
+    - X: 265
+      Y: 323
+      StrokeID: 0
+      ColorID: 3
+    - X: 265
+      Y: 329
+      StrokeID: 0
+      ColorID: 3
+    - X: 263
+      Y: 336
+      StrokeID: 0
+      ColorID: 3
+    - X: 260
+      Y: 341
+      StrokeID: 0
+      ColorID: 3
+    - X: 256
+      Y: 344
+      StrokeID: 0
+      ColorID: 3
+    - X: 253
+      Y: 344
+      StrokeID: 0
+      ColorID: 3
+    - X: 254
+      Y: 347
+      StrokeID: 0
+      ColorID: 3
+    - X: 253
+      Y: 355
+      StrokeID: 0
+      ColorID: 3
+    - X: 250
+      Y: 361
+      StrokeID: 0
+      ColorID: 3
+    - X: 243
+      Y: 367
+      StrokeID: 0
+      ColorID: 3
+    - X: 238
+      Y: 369
+      StrokeID: 0
+      ColorID: 3
+    - X: 235
+      Y: 369
+      StrokeID: 0
+      ColorID: 3
+    - X: 235
+      Y: 373
+      StrokeID: 0
+      ColorID: 3
+    - X: 234
+      Y: 375
+      StrokeID: 0
+      ColorID: 3
+    - X: 232
+      Y: 377
+      StrokeID: 0
+      ColorID: 3
+    - X: 228
+      Y: 379
+      StrokeID: 0
+      ColorID: 3
+    - X: 221
+      Y: 381
+      StrokeID: 0
+      ColorID: 3
+    - X: 210
+      Y: 379
+      StrokeID: 0
+      ColorID: 3
+    - X: 207
+      Y: 379
+      StrokeID: 0
+      ColorID: 3
+    - X: 205
+      Y: 381
+      StrokeID: 0
+      ColorID: 3
+    - X: 199
+      Y: 383
+      StrokeID: 0
+      ColorID: 3
+    - X: 190
+      Y: 383
+      StrokeID: 0
+      ColorID: 3
+    - X: 185
+      Y: 380
+      StrokeID: 0
+      ColorID: 3
+    - X: 182
+      Y: 375
+      StrokeID: 0
+      ColorID: 3
+    - X: 180
+      Y: 374
+      StrokeID: 0
+      ColorID: 3
+    - X: 175
+      Y: 375
+      StrokeID: 0
+      ColorID: 3
+    - X: 170
+      Y: 371
+      StrokeID: 0
+      ColorID: 3
+    - X: 169
+      Y: 369
+      StrokeID: 0
+      ColorID: 3
+    - X: 172
+      Y: 368
+      StrokeID: 0
+      ColorID: 3
+    - X: 196
+      Y: 135
+      StrokeID: 1
+      ColorID: 1
+    - X: 196
+      Y: 139
+      StrokeID: 1
+      ColorID: 1
+    - X: 194
+      Y: 154
+      StrokeID: 1
+      ColorID: 1
+    - X: 191
+      Y: 166
+      StrokeID: 1
+      ColorID: 1
+    - X: 185
+      Y: 179
+      StrokeID: 1
+      ColorID: 1
+    - X: 181
+      Y: 186
+      StrokeID: 1
+      ColorID: 1
+    - X: 174
+      Y: 199
+      StrokeID: 1
+      ColorID: 1
+    - X: 170
+      Y: 206
+      StrokeID: 1
+      ColorID: 1
+    - X: 155
+      Y: 229
+      StrokeID: 1
+      ColorID: 1
+    - X: 149
+      Y: 236
+      StrokeID: 1
+      ColorID: 1
+    - X: 133
+      Y: 252
+      StrokeID: 1
+      ColorID: 1
+    - X: 123
+      Y: 261
+      StrokeID: 1
+      ColorID: 1
+    - X: 108
+      Y: 270
+      StrokeID: 1
+      ColorID: 1
+    - X: 89
+      Y: 276
+      StrokeID: 1
+      ColorID: 1
+    - X: 87
+      Y: 277
+      StrokeID: 1
+      ColorID: 1
+    - X: 84
+      Y: 277
+      StrokeID: 1
+      ColorID: 1
+    - X: 84
+      Y: 271
+      StrokeID: 1
+      ColorID: 1
+    - X: 83
+      Y: 256
+      StrokeID: 1
+      ColorID: 1
+    - X: 85
+      Y: 221
+      StrokeID: 1
+      ColorID: 1
+    - X: 87
+      Y: 214
+      StrokeID: 1
+      ColorID: 1
+    - X: 97
+      Y: 189
+      StrokeID: 1
+      ColorID: 1
+    - X: 102
+      Y: 179
+      StrokeID: 1
+      ColorID: 1
+    - X: 110
+      Y: 167
+      StrokeID: 1
+      ColorID: 1
+    - X: 123
+      Y: 155
+      StrokeID: 1
+      ColorID: 1
+    - X: 142
+      Y: 142
+      StrokeID: 1
+      ColorID: 1
+    - X: 159
+      Y: 136
+      StrokeID: 1
+      ColorID: 1
+    - X: 165
+      Y: 134
+      StrokeID: 1
+      ColorID: 1
+    - X: 175
+      Y: 132
+      StrokeID: 1
+      ColorID: 1
+    - X: 190
+      Y: 132
+      StrokeID: 1
+      ColorID: 1
+    - X: 194
+      Y: 131
+      StrokeID: 1
+      ColorID: 1
+    - X: 196
+      Y: 132
+      StrokeID: 1
+      ColorID: 1
+    - X: 196
+      Y: 136
+      StrokeID: 1
+      ColorID: 1
+    - X: 195
+      Y: 140
+      StrokeID: 1
+      ColorID: 1
+    - X: 193
+      Y: 137
+      StrokeID: 1
+      ColorID: 1
+    - X: 198
+      Y: 134
+      StrokeID: 2
+      ColorID: 1
+    - X: 198
+      Y: 137
+      StrokeID: 2
+      ColorID: 1
+    - X: 199
+      Y: 140
+      StrokeID: 2
+      ColorID: 1
+    - X: 202
+      Y: 150
+      StrokeID: 2
+      ColorID: 1
+    - X: 204
+      Y: 156
+      StrokeID: 2
+      ColorID: 1
+    - X: 211
+      Y: 170
+      StrokeID: 2
+      ColorID: 1
+    - X: 215
+      Y: 178
+      StrokeID: 2
+      ColorID: 1
+    - X: 227
+      Y: 199
+      StrokeID: 2
+      ColorID: 1
+    - X: 243
+      Y: 224
+      StrokeID: 2
+      ColorID: 1
+    - X: 247
+      Y: 228
+      StrokeID: 2
+      ColorID: 1
+    - X: 260
+      Y: 240
+      StrokeID: 2
+      ColorID: 1
+    - X: 272
+      Y: 247
+      StrokeID: 2
+      ColorID: 1
+    - X: 289
+      Y: 253
+      StrokeID: 2
+      ColorID: 1
+    - X: 299
+      Y: 258
+      StrokeID: 2
+      ColorID: 1
+    - X: 308
+      Y: 260
+      StrokeID: 2
+      ColorID: 1
+    - X: 311
+      Y: 261
+      StrokeID: 2
+      ColorID: 1
+    - X: 312
+      Y: 247
+      StrokeID: 2
+      ColorID: 1
+    - X: 312
+      Y: 239
+      StrokeID: 2
+      ColorID: 1
+    - X: 312
+      Y: 212
+      StrokeID: 2
+      ColorID: 1
+    - X: 311
+      Y: 205
+      StrokeID: 2
+      ColorID: 1
+    - X: 307
+      Y: 178
+      StrokeID: 2
+      ColorID: 1
+    - X: 302
+      Y: 163
+      StrokeID: 2
+      ColorID: 1
+    - X: 296
+      Y: 150
+      StrokeID: 2
+      ColorID: 1
+    - X: 280
+      Y: 140
+      StrokeID: 2
+      ColorID: 1
+    - X: 270
+      Y: 136
+      StrokeID: 2
+      ColorID: 1
+    - X: 256
+      Y: 134
+      StrokeID: 2
+      ColorID: 1
+    - X: 238
+      Y: 134
+      StrokeID: 2
+      ColorID: 1
+    - X: 218
+      Y: 134
+      StrokeID: 2
+      ColorID: 1
+    - X: 204
+      Y: 133
+      StrokeID: 2
+      ColorID: 1
+    - X: 193
+      Y: 131
+      StrokeID: 2
+      ColorID: 1
+    - X: 188
+      Y: 131
+      StrokeID: 2
+      ColorID: 1
+    - X: 179
+      Y: 134
+      StrokeID: 3
+      ColorID: 1
+    - X: 180
+      Y: 132
+      StrokeID: 3
+      ColorID: 1
+    - X: 180
+      Y: 128
+      StrokeID: 3
+      ColorID: 1
+    - X: 178
+      Y: 111
+      StrokeID: 3
+      ColorID: 1
+    - X: 178
+      Y: 102
+      StrokeID: 3
+      ColorID: 1
+    - X: 180
+      Y: 99
+      StrokeID: 3
+      ColorID: 1
+    - X: 183
+      Y: 98
+      StrokeID: 3
+      ColorID: 1
+    - X: 200
+      Y: 95
+      StrokeID: 3
+      ColorID: 1
+    - X: 209
+      Y: 95
+      StrokeID: 3
+      ColorID: 1
+    - X: 220
+      Y: 97
+      StrokeID: 3
+      ColorID: 1
+    - X: 223
+      Y: 102
+      StrokeID: 3
+      ColorID: 1
+    - X: 221
+      Y: 122
+      StrokeID: 3
+      ColorID: 1
+    - X: 220
+      Y: 128
+      StrokeID: 3
+      ColorID: 1
+    - X: 219
+      Y: 130
+      StrokeID: 3
+      ColorID: 1
+    - X: 218
+      Y: 132
+      StrokeID: 3
+      ColorID: 1
+    - X: 236
+      Y: 296
+      StrokeID: 4
+      ColorID: 3
+    - X: 177
+      Y: 344
+      StrokeID: 5
+      ColorID: 2
+    - X: 172
+      Y: 342
+      StrokeID: 5
+      ColorID: 2
+    - X: 165
+      Y: 332
+      StrokeID: 5
+      ColorID: 2
+    - X: 164
+      Y: 327
+      StrokeID: 5
+      ColorID: 2
+    - X: 167
+      Y: 325
+      StrokeID: 5
+      ColorID: 2
+    - X: 170
+      Y: 324
+      StrokeID: 5
+      ColorID: 2
+    - X: 177
+      Y: 321
+      StrokeID: 5
+      ColorID: 2
+    - X: 183
+      Y: 320
+      StrokeID: 5
+      ColorID: 2
+    - X: 189
+      Y: 324
+      StrokeID: 5
+      ColorID: 2
+    - X: 189
+      Y: 332
+      StrokeID: 5
+      ColorID: 2
+    - X: 188
+      Y: 336
+      StrokeID: 5
+      ColorID: 2
+    - X: 186
+      Y: 340
+      StrokeID: 5
+      ColorID: 2
+    - X: 181
+      Y: 343
+      StrokeID: 5
+      ColorID: 2
+    - X: 178
+      Y: 345
+      StrokeID: 5
+      ColorID: 2
+    - X: 175
+      Y: 344
+      StrokeID: 5
+      ColorID: 2
+    - X: 231
+      Y: 275
+      StrokeID: 6
+      ColorID: 2
+    - X: 228
+      Y: 276
+      StrokeID: 6
+      ColorID: 2
+    - X: 226
+      Y: 273
+      StrokeID: 6
+      ColorID: 2
+    - X: 223
+      Y: 270
+      StrokeID: 6
+      ColorID: 2
+    - X: 219
+      Y: 264
+      StrokeID: 6
+      ColorID: 2
+    - X: 219
+      Y: 261
+      StrokeID: 6
+      ColorID: 2
+    - X: 222
+      Y: 259
+      StrokeID: 6
+      ColorID: 2
+    - X: 230
+      Y: 257
+      StrokeID: 6
+      ColorID: 2
+    - X: 239
+      Y: 256
+      StrokeID: 6
+      ColorID: 2
+    - X: 247
+      Y: 259
+      StrokeID: 6
+      ColorID: 2
+    - X: 249
+      Y: 262
+      StrokeID: 6
+      ColorID: 2
+    - X: 251
+      Y: 269
+      StrokeID: 6
+      ColorID: 2
+    - X: 250
+      Y: 273
+      StrokeID: 6
+      ColorID: 2
+    - X: 246
+      Y: 277
+      StrokeID: 6
+      ColorID: 2
+    - X: 236
+      Y: 280
+      StrokeID: 6
+      ColorID: 2
+    - X: 233
+      Y: 280
+      StrokeID: 6
+      ColorID: 2
+    - X: 227
+      Y: 275
+      StrokeID: 6
+      ColorID: 2
+    strokeCount: 7
+    colorMap: -1:14457,1:4,-1:1,1:3,-1:241,1:21,-1:232,1:25,-1:229,1:28,-1:227,1:30,-1:225,1:31,-1:225,1:32,-1:224,1:32,-1:224,1:32,-1:224,1:32,-1:224,1:31,-1:225,1:31,-1:225,1:31,-1:225,1:31,-1:225,1:31,-1:225,1:31,-1:225,1:31,-1:225,1:31,-1:225,1:31,-1:226,1:30,-1:226,1:30,-1:227,1:28,-1:227,1:29,-1:222,1:34,-1:219,1:36,-1:1,1:7,-1:1,1:8,-1:1,1:5,-1:193,1:70,-1:183,1:76,-1:179,1:79,-1:173,1:85,-1:168,1:90,-1:165,1:92,-1:162,1:96,-1:159,1:99,-1:155,1:103,-1:152,1:105,-1:151,1:105,-1:148,1:109,-1:146,1:47,3:1,1:62,-1:145,1:48,3:1,1:63,-1:143,1:49,3:2,1:62,-1:142,1:50,3:2,1:63,-1:140,1:51,3:2,1:63,-1:138,1:52,3:4,1:62,-1:137,1:53,3:5,1:62,-1:136,1:52,3:6,1:62,-1:134,1:54,3:6,1:63,-1:133,1:54,3:7,1:62,-1:132,1:55,3:7,1:62,-1:131,1:55,3:9,1:62,-1:130,1:55,3:9,1:62,-1:129,1:55,3:11,1:61,-1:129,1:55,3:11,1:61,-1:128,1:55,3:13,1:61,-1:126,1:56,3:13,1:61,-1:126,1:55,3:15,1:60,-1:126,1:54,3:17,1:60,-1:124,1:55,3:17,1:60,-1:123,1:55,3:19,1:59,-1:123,1:55,3:19,1:59,-1:122,1:56,3:20,1:58,-1:122,1:55,3:22,1:57,-1:122,1:55,3:22,1:57,-1:121,1:55,3:24,1:56,-1:121,1:54,3:25,1:57,-1:120,1:54,3:26,1:56,-1:119,1:54,3:27,1:56,-1:119,1:54,3:28,1:55,-1:118,1:54,3:30,1:54,-1:118,1:53,3:31,1:54,-1:118,1:53,3:31,1:54,-1:117,1:54,3:32,1:53,-1:117,1:53,3:34,1:53,-1:116,1:52,3:36,1:51,-1:116,1:53,3:36,1:52,-1:115,1:52,3:38,1:50,-1:115,1:52,3:40,1:50,-1:114,1:52,3:40,1:50,-1:114,1:51,3:42,1:49,-1:113,1:51,3:44,1:48,-1:113,1:51,3:44,1:48,-1:114,1:49,3:46,1:46,-1:114,1:49,3:47,1:47,-1:113,1:49,3:48,1:46,-1:113,1:48,3:50,1:45,-1:112,1:49,3:51,1:44,-1:112,1:48,3:53,1:42,-1:113,1:47,3:55,1:42,-1:112,1:46,3:57,1:41,-1:112,1:45,3:60,1:39,-1:112,1:44,3:62,1:38,-1:112,1:43,3:64,1:37,-1:112,1:42,3:66,1:35,-1:113,1:41,3:68,1:35,-1:112,1:40,3:71,1:33,-1:112,1:39,3:73,1:32,-1:112,1:38,3:76,1:30,-1:112,1:37,3:79,1:28,-1:112,1:36,3:83,1:25,-1:112,1:35,3:60,2:1,3:1,2:1,3:22,1:24,-1:112,1:34,3:57,2:9,3:23,1:21,-1:112,1:33,3:54,2:16,3:22,1:18,-1:113,1:32,3:52,2:20,3:22,-1:2,1:15,-1:113,1:31,3:52,2:21,3:22,-1:4,1:13,-1:113,1:30,3:53,2:22,3:21,-1:6,1:11,-1:113,1:29,3:54,2:23,3:20,-1:9,1:8,-1:113,1:28,3:55,2:23,3:19,-1:15,1:2,-1:114,1:26,-1:1,3:56,2:23,3:19,-1:131,1:25,-1:4,3:55,2:23,3:18,-1:132,1:22,-1:6,3:56,2:22,3:17,-1:132,1:22,-1:6,3:57,2:22,3:17,-1:132,1:19,-1:9,3:58,2:20,3:17,-1:133,1:18,-1:9,3:60,2:19,3:17,-1:133,1:15,-1:12,3:61,2:17,3:17,-1:134,1:11,-1:16,3:61,2:16,3:18,-1:135,1:8,-1:18,3:62,2:14,3:18,-1:137,1:1,-1:1,1:1,-1:21,3:64,2:12,3:17,-1:164,3:65,2:6,3:21,-1:163,3:69,2:1,3:23,-1:163,3:93,-1:163,3:92,-1:164,3:93,-1:164,3:92,-1:164,3:91,-1:165,3:91,-1:166,3:89,-1:167,3:89,-1:168,3:88,-1:168,3:87,-1:169,3:86,-1:171,3:85,-1:172,3:84,-1:171,3:84,-1:172,3:83,-1:173,3:83,-1:173,3:84,-1:172,3:84,-1:172,3:84,-1:172,3:32,2:1,3:51,-1:172,3:29,2:6,3:50,-1:172,3:25,2:11,3:48,-1:173,3:21,2:15,3:47,-1:173,3:20,2:17,3:46,-1:173,3:18,2:19,3:46,-1:174,3:17,2:19,3:46,-1:174,3:16,2:20,3:46,-1:174,3:17,2:19,3:46,-1:176,3:15,2:19,3:46,-1:177,3:14,2:19,3:46,-1:177,3:15,2:18,3:45,-1:180,3:14,2:17,3:45,-1:180,3:14,2:16,3:46,-1:182,3:13,2:15,3:45,-1:185,3:12,2:13,3:45,-1:185,3:13,2:12,3:46,-1:185,3:14,2:10,3:46,-1:187,3:15,2:6,3:46,-1:189,3:16,2:3,3:48,-1:189,3:67,-1:190,3:66,-1:189,3:66,-1:191,3:65,-1:191,3:65,-1:191,3:65,-1:192,3:63,-1:193,3:63,-1:195,3:60,-1:197,3:58,-1:199,3:56,-1:201,3:54,-1:205,3:49,-1:208,3:48,-1:209,3:43,-1:213,3:43,-1:214,3:42,-1:216,3:39,-1:218,3:1,-1:2,3:34,-1:223,3:32,-1:225,3:28,-1:228,3:15,-1:3,3:8,-1:233,3:10,-1:5251
+    colorMapSize: 256
+    editData:
+      complete: 1
+      strokeRadii: 03000000030000000300000003000000030000000300000003000000
+      fills:
+      - order: 4
+        x: 146
+        y: 192
+        color: 1
+      - order: 4
+        x: 135
+        y: 175
+        color: 1
+      - order: 4
+        x: 132
+        y: 175
+        color: 1
+      - order: 4
+        x: 112
+        y: 202
+        color: 1
+      - order: 4
+        x: 241
+        y: 182
+        color: 1
+      - order: 4
+        x: 275
+        y: 175
+        color: 1
+      - order: 4
+        x: 296
+        y: 200
+        color: 1
+      - order: 4
+        x: 183
+        y: 139
+        color: 1
+      - order: 4
+        x: 188
+        y: 138
+        color: 1
+      - order: 4
+        x: 197
+        y: 112
+        color: 1
+      - order: 5
+        x: 211
+        y: 337
+        color: 3
+      - order: 6
+        x: 178
+        y: 335
+        color: 2
+      - order: 7
+        x: 240
+        y: 274
+        color: 2
+  - label: 
+    rawPoints:
+    - X: 191
+      Y: 378
+      StrokeID: 0
+      ColorID: 3
+    - X: 187
+      Y: 381
+      StrokeID: 0
+      ColorID: 3
+    - X: 179
+      Y: 380
+      StrokeID: 0
+      ColorID: 3
+    - X: 177
+      Y: 379
+      StrokeID: 0
+      ColorID: 3
+    - X: 165
+      Y: 369
+      StrokeID: 0
+      ColorID: 3
+    - X: 162
+      Y: 365
+      StrokeID: 0
+      ColorID: 3
+    - X: 160
+      Y: 358
+      StrokeID: 0
+      ColorID: 3
+    - X: 160
+      Y: 355
+      StrokeID: 0
+      ColorID: 3
+    - X: 159
+      Y: 353
+      StrokeID: 0
+      ColorID: 3
+    - X: 154
+      Y: 349
+      StrokeID: 0
+      ColorID: 3
+    - X: 152
+      Y: 347
+      StrokeID: 0
+      ColorID: 3
+    - X: 148
+      Y: 339
+      StrokeID: 0
+      ColorID: 3
+    - X: 146
+      Y: 326
+      StrokeID: 0
+      ColorID: 3
+    - X: 147
+      Y: 324
+      StrokeID: 0
+      ColorID: 3
+    - X: 145
+      Y: 323
+      StrokeID: 0
+      ColorID: 3
+    - X: 142
+      Y: 322
+      StrokeID: 0
+      ColorID: 3
+    - X: 139
+      Y: 320
+      StrokeID: 0
+      ColorID: 3
+    - X: 136
+      Y: 316
+      StrokeID: 0
+      ColorID: 3
+    - X: 134
+      Y: 309
+      StrokeID: 0
+      ColorID: 3
+    - X: 133
+      Y: 303
+      StrokeID: 0
+      ColorID: 3
+    - X: 135
+      Y: 296
+      StrokeID: 0
+      ColorID: 3
+    - X: 137
+      Y: 294
+      StrokeID: 0
+      ColorID: 3
+    - X: 136
+      Y: 292
+      StrokeID: 0
+      ColorID: 3
+    - X: 134
+      Y: 290
+      StrokeID: 0
+      ColorID: 3
+    - X: 132
+      Y: 288
+      StrokeID: 0
+      ColorID: 3
+    - X: 130
+      Y: 285
+      StrokeID: 0
+      ColorID: 3
+    - X: 128
+      Y: 279
+      StrokeID: 0
+      ColorID: 3
+    - X: 130
+      Y: 271
+      StrokeID: 0
+      ColorID: 3
+    - X: 132
+      Y: 268
+      StrokeID: 0
+      ColorID: 3
+    - X: 129
+      Y: 266
+      StrokeID: 0
+      ColorID: 3
+    - X: 126
+      Y: 265
+      StrokeID: 0
+      ColorID: 3
+    - X: 123
+      Y: 263
+      StrokeID: 0
+      ColorID: 3
+    - X: 121
+      Y: 262
+      StrokeID: 0
+      ColorID: 3
+    - X: 117
+      Y: 257
+      StrokeID: 0
+      ColorID: 3
+    - X: 114
+      Y: 246
+      StrokeID: 0
+      ColorID: 3
+    - X: 115
+      Y: 240
+      StrokeID: 0
+      ColorID: 3
+    - X: 116
+      Y: 237
+      StrokeID: 0
+      ColorID: 3
+    - X: 114
+      Y: 235
+      StrokeID: 0
+      ColorID: 3
+    - X: 111
+      Y: 229
+      StrokeID: 0
+      ColorID: 3
+    - X: 110
+      Y: 226
+      StrokeID: 0
+      ColorID: 3
+    - X: 109
+      Y: 222
+      StrokeID: 0
+      ColorID: 3
+    - X: 110
+      Y: 217
+      StrokeID: 0
+      ColorID: 3
+    - X: 111
+      Y: 213
+      StrokeID: 0
+      ColorID: 3
+    - X: 114
+      Y: 207
+      StrokeID: 0
+      ColorID: 3
+    - X: 115
+      Y: 205
+      StrokeID: 0
+      ColorID: 3
+    - X: 115
+      Y: 201
+      StrokeID: 0
+      ColorID: 3
+    - X: 114
+      Y: 199
+      StrokeID: 0
+      ColorID: 3
+    - X: 112
+      Y: 192
+      StrokeID: 0
+      ColorID: 3
+    - X: 112
+      Y: 186
+      StrokeID: 0
+      ColorID: 3
+    - X: 112
+      Y: 182
+      StrokeID: 0
+      ColorID: 3
+    - X: 115
+      Y: 173
+      StrokeID: 0
+      ColorID: 3
+    - X: 120
+      Y: 168
+      StrokeID: 0
+      ColorID: 3
+    - X: 122
+      Y: 166
+      StrokeID: 0
+      ColorID: 3
+    - X: 121
+      Y: 163
+      StrokeID: 0
+      ColorID: 3
+    - X: 120
+      Y: 161
+      StrokeID: 0
+      ColorID: 3
+    - X: 119
+      Y: 150
+      StrokeID: 0
+      ColorID: 3
+    - X: 126
+      Y: 137
+      StrokeID: 0
+      ColorID: 3
+    - X: 129
+      Y: 135
+      StrokeID: 0
+      ColorID: 3
+    - X: 141
+      Y: 135
+      StrokeID: 0
+      ColorID: 3
+    - X: 143
+      Y: 136
+      StrokeID: 0
+      ColorID: 3
+    - X: 145
+      Y: 135
+      StrokeID: 0
+      ColorID: 3
+    - X: 149
+      Y: 133
+      StrokeID: 0
+      ColorID: 3
+    - X: 152
+      Y: 130
+      StrokeID: 0
+      ColorID: 3
+    - X: 160
+      Y: 124
+      StrokeID: 0
+      ColorID: 3
+    - X: 168
+      Y: 119
+      StrokeID: 0
+      ColorID: 3
+    - X: 185
+      Y: 117
+      StrokeID: 0
+      ColorID: 3
+    - X: 190
+      Y: 119
+      StrokeID: 0
+      ColorID: 3
+    - X: 193
+      Y: 120
+      StrokeID: 0
+      ColorID: 3
+    - X: 196
+      Y: 114
+      StrokeID: 0
+      ColorID: 3
+    - X: 198
+      Y: 110
+      StrokeID: 0
+      ColorID: 3
+    - X: 200
+      Y: 109
+      StrokeID: 0
+      ColorID: 3
+    - X: 202
+      Y: 108
+      StrokeID: 0
+      ColorID: 3
+    - X: 207
+      Y: 107
+      StrokeID: 0
+      ColorID: 3
+    - X: 214
+      Y: 107
+      StrokeID: 0
+      ColorID: 3
+    - X: 223
+      Y: 107
+      StrokeID: 0
+      ColorID: 3
+    - X: 233
+      Y: 109
+      StrokeID: 0
+      ColorID: 3
+    - X: 242
+      Y: 113
+      StrokeID: 0
+      ColorID: 3
+    - X: 245
+      Y: 114
+      StrokeID: 0
+      ColorID: 3
+    - X: 247
+      Y: 115
+      StrokeID: 0
+      ColorID: 3
+    - X: 251
+      Y: 115
+      StrokeID: 0
+      ColorID: 3
+    - X: 259
+      Y: 116
+      StrokeID: 0
+      ColorID: 3
+    - X: 261
+      Y: 117
+      StrokeID: 0
+      ColorID: 3
+    - X: 268
+      Y: 120
+      StrokeID: 0
+      ColorID: 3
+    - X: 275
+      Y: 126
+      StrokeID: 0
+      ColorID: 3
+    - X: 280
+      Y: 134
+      StrokeID: 0
+      ColorID: 3
+    - X: 282
+      Y: 148
+      StrokeID: 0
+      ColorID: 3
+    - X: 282
+      Y: 152
+      StrokeID: 0
+      ColorID: 3
+    - X: 279
+      Y: 161
+      StrokeID: 0
+      ColorID: 3
+    - X: 280
+      Y: 163
+      StrokeID: 0
+      ColorID: 3
+    - X: 282
+      Y: 167
+      StrokeID: 0
+      ColorID: 3
+    - X: 285
+      Y: 173
+      StrokeID: 0
+      ColorID: 3
+    - X: 286
+      Y: 176
+      StrokeID: 0
+      ColorID: 3
+    - X: 287
+      Y: 183
+      StrokeID: 0
+      ColorID: 3
+    - X: 286
+      Y: 190
+      StrokeID: 0
+      ColorID: 3
+    - X: 283
+      Y: 196
+      StrokeID: 0
+      ColorID: 3
+    - X: 284
+      Y: 199
+      StrokeID: 0
+      ColorID: 3
+    - X: 285
+      Y: 202
+      StrokeID: 0
+      ColorID: 3
+    - X: 286
+      Y: 208
+      StrokeID: 0
+      ColorID: 3
+    - X: 288
+      Y: 212
+      StrokeID: 0
+      ColorID: 3
+    - X: 288
+      Y: 215
+      StrokeID: 0
+      ColorID: 3
+    - X: 289
+      Y: 228
+      StrokeID: 0
+      ColorID: 3
+    - X: 288
+      Y: 233
+      StrokeID: 0
+      ColorID: 3
+    - X: 287
+      Y: 237
+      StrokeID: 0
+      ColorID: 3
+    - X: 284
+      Y: 240
+      StrokeID: 0
+      ColorID: 3
+    - X: 285
+      Y: 246
+      StrokeID: 0
+      ColorID: 3
+    - X: 285
+      Y: 249
+      StrokeID: 0
+      ColorID: 3
+    - X: 285
+      Y: 252
+      StrokeID: 0
+      ColorID: 3
+    - X: 286
+      Y: 260
+      StrokeID: 0
+      ColorID: 3
+    - X: 286
+      Y: 264
+      StrokeID: 0
+      ColorID: 3
+    - X: 285
+      Y: 271
+      StrokeID: 0
+      ColorID: 3
+    - X: 284
+      Y: 276
+      StrokeID: 0
+      ColorID: 3
+    - X: 280
+      Y: 280
+      StrokeID: 0
+      ColorID: 3
+    - X: 276
+      Y: 280
+      StrokeID: 0
+      ColorID: 3
+    - X: 273
+      Y: 279
+      StrokeID: 0
+      ColorID: 3
+    - X: 274
+      Y: 284
+      StrokeID: 0
+      ColorID: 3
+    - X: 275
+      Y: 288
+      StrokeID: 0
+      ColorID: 3
+    - X: 275
+      Y: 294
+      StrokeID: 0
+      ColorID: 3
+    - X: 276
+      Y: 300
+      StrokeID: 0
+      ColorID: 3
+    - X: 276
+      Y: 303
+      StrokeID: 0
+      ColorID: 3
+    - X: 275
+      Y: 310
+      StrokeID: 0
+      ColorID: 3
+    - X: 274
+      Y: 315
+      StrokeID: 0
+      ColorID: 3
+    - X: 268
+      Y: 323
+      StrokeID: 0
+      ColorID: 3
+    - X: 266
+      Y: 324
+      StrokeID: 0
+      ColorID: 3
+    - X: 261
+      Y: 326
+      StrokeID: 0
+      ColorID: 3
+    - X: 258
+      Y: 325
+      StrokeID: 0
+      ColorID: 3
+    - X: 259
+      Y: 328
+      StrokeID: 0
+      ColorID: 3
+    - X: 259
+      Y: 331
+      StrokeID: 0
+      ColorID: 3
+    - X: 259
+      Y: 344
+      StrokeID: 0
+      ColorID: 3
+    - X: 257
+      Y: 351
+      StrokeID: 0
+      ColorID: 3
+    - X: 255
+      Y: 354
+      StrokeID: 0
+      ColorID: 3
+    - X: 252
+      Y: 357
+      StrokeID: 0
+      ColorID: 3
+    - X: 246
+      Y: 360
+      StrokeID: 0
+      ColorID: 3
+    - X: 242
+      Y: 360
+      StrokeID: 0
+      ColorID: 3
+    - X: 244
+      Y: 364
+      StrokeID: 0
+      ColorID: 3
+    - X: 245
+      Y: 368
+      StrokeID: 0
+      ColorID: 3
+    - X: 244
+      Y: 372
+      StrokeID: 0
+      ColorID: 3
+    - X: 242
+      Y: 375
+      StrokeID: 0
+      ColorID: 3
+    - X: 241
+      Y: 377
+      StrokeID: 0
+      ColorID: 3
+    - X: 237
+      Y: 380
+      StrokeID: 0
+      ColorID: 3
+    - X: 234
+      Y: 383
+      StrokeID: 0
+      ColorID: 3
+    - X: 229
+      Y: 385
+      StrokeID: 0
+      ColorID: 3
+    - X: 221
+      Y: 385
+      StrokeID: 0
+      ColorID: 3
+    - X: 218
+      Y: 383
+      StrokeID: 0
+      ColorID: 3
+    - X: 217
+      Y: 386
+      StrokeID: 0
+      ColorID: 3
+    - X: 213
+      Y: 389
+      StrokeID: 0
+      ColorID: 3
+    - X: 209
+      Y: 391
+      StrokeID: 0
+      ColorID: 3
+    - X: 202
+      Y: 393
+      StrokeID: 0
+      ColorID: 3
+    - X: 199
+      Y: 393
+      StrokeID: 0
+      ColorID: 3
+    - X: 191
+      Y: 389
+      StrokeID: 0
+      ColorID: 3
+    - X: 189
+      Y: 387
+      StrokeID: 0
+      ColorID: 3
+    - X: 188
+      Y: 385
+      StrokeID: 0
+      ColorID: 3
+    - X: 190
+      Y: 100
+      StrokeID: 1
+      ColorID: 1
+    - X: 191
+      Y: 106
+      StrokeID: 1
+      ColorID: 1
+    - X: 191
+      Y: 109
+      StrokeID: 1
+      ColorID: 1
+    - X: 189
+      Y: 124
+      StrokeID: 1
+      ColorID: 1
+    - X: 188
+      Y: 131
+      StrokeID: 1
+      ColorID: 1
+    - X: 183
+      Y: 142
+      StrokeID: 1
+      ColorID: 1
+    - X: 181
+      Y: 145
+      StrokeID: 1
+      ColorID: 1
+    - X: 173
+      Y: 157
+      StrokeID: 1
+      ColorID: 1
+    - X: 168
+      Y: 164
+      StrokeID: 1
+      ColorID: 1
+    - X: 152
+      Y: 183
+      StrokeID: 1
+      ColorID: 1
+    - X: 137
+      Y: 199
+      StrokeID: 1
+      ColorID: 1
+    - X: 116
+      Y: 234
+      StrokeID: 1
+      ColorID: 1
+    - X: 112
+      Y: 246
+      StrokeID: 1
+      ColorID: 1
+    - X: 105
+      Y: 273
+      StrokeID: 1
+      ColorID: 1
+    - X: 103
+      Y: 280
+      StrokeID: 1
+      ColorID: 1
+    - X: 98
+      Y: 294
+      StrokeID: 1
+      ColorID: 1
+    - X: 95
+      Y: 293
+      StrokeID: 1
+      ColorID: 1
+    - X: 92
+      Y: 290
+      StrokeID: 1
+      ColorID: 1
+    - X: 85
+      Y: 279
+      StrokeID: 1
+      ColorID: 1
+    - X: 79
+      Y: 264
+      StrokeID: 1
+      ColorID: 1
+    - X: 74
+      Y: 244
+      StrokeID: 1
+      ColorID: 1
+    - X: 73
+      Y: 222
+      StrokeID: 1
+      ColorID: 1
+    - X: 74
+      Y: 197
+      StrokeID: 1
+      ColorID: 1
+    - X: 78
+      Y: 179
+      StrokeID: 1
+      ColorID: 1
+    - X: 86
+      Y: 161
+      StrokeID: 1
+      ColorID: 1
+    - X: 96
+      Y: 146
+      StrokeID: 1
+      ColorID: 1
+    - X: 107
+      Y: 130
+      StrokeID: 1
+      ColorID: 1
+    - X: 116
+      Y: 119
+      StrokeID: 1
+      ColorID: 1
+    - X: 132
+      Y: 108
+      StrokeID: 1
+      ColorID: 1
+    - X: 153
+      Y: 98
+      StrokeID: 1
+      ColorID: 1
+    - X: 156
+      Y: 97
+      StrokeID: 1
+      ColorID: 1
+    - X: 173
+      Y: 95
+      StrokeID: 1
+      ColorID: 1
+    - X: 182
+      Y: 95
+      StrokeID: 1
+      ColorID: 1
+    - X: 189
+      Y: 95
+      StrokeID: 1
+      ColorID: 1
+    - X: 198
+      Y: 95
+      StrokeID: 1
+      ColorID: 1
+    - X: 195
+      Y: 98
+      StrokeID: 1
+      ColorID: 1
+    - X: 193
+      Y: 101
+      StrokeID: 1
+      ColorID: 1
+    - X: 190
+      Y: 108
+      StrokeID: 1
+      ColorID: 1
+    - X: 188
+      Y: 111
+      StrokeID: 1
+      ColorID: 1
+    - X: 194
+      Y: 109
+      StrokeID: 2
+      ColorID: 1
+    - X: 193
+      Y: 115
+      StrokeID: 2
+      ColorID: 1
+    - X: 194
+      Y: 120
+      StrokeID: 2
+      ColorID: 1
+    - X: 194
+      Y: 123
+      StrokeID: 2
+      ColorID: 1
+    - X: 195
+      Y: 129
+      StrokeID: 2
+      ColorID: 1
+    - X: 199
+      Y: 138
+      StrokeID: 2
+      ColorID: 1
+    - X: 201
+      Y: 141
+      StrokeID: 2
+      ColorID: 1
+    - X: 206
+      Y: 148
+      StrokeID: 2
+      ColorID: 1
+    - X: 214
+      Y: 155
+      StrokeID: 2
+      ColorID: 1
+    - X: 230
+      Y: 163
+      StrokeID: 2
+      ColorID: 1
+    - X: 240
+      Y: 168
+      StrokeID: 2
+      ColorID: 1
+    - X: 252
+      Y: 172
+      StrokeID: 2
+      ColorID: 1
+    - X: 265
+      Y: 175
+      StrokeID: 2
+      ColorID: 1
+    - X: 282
+      Y: 180
+      StrokeID: 2
+      ColorID: 1
+    - X: 298
+      Y: 189
+      StrokeID: 2
+      ColorID: 1
+    - X: 306
+      Y: 196
+      StrokeID: 2
+      ColorID: 1
+    - X: 320
+      Y: 215
+      StrokeID: 2
+      ColorID: 1
+    - X: 322
+      Y: 221
+      StrokeID: 2
+      ColorID: 1
+    - X: 325
+      Y: 234
+      StrokeID: 2
+      ColorID: 1
+    - X: 326
+      Y: 244
+      StrokeID: 2
+      ColorID: 1
+    - X: 327
+      Y: 252
+      StrokeID: 2
+      ColorID: 1
+    - X: 329
+      Y: 251
+      StrokeID: 2
+      ColorID: 1
+    - X: 331
+      Y: 242
+      StrokeID: 2
+      ColorID: 1
+    - X: 334
+      Y: 225
+      StrokeID: 2
+      ColorID: 1
+    - X: 335
+      Y: 194
+      StrokeID: 2
+      ColorID: 1
+    - X: 334
+      Y: 188
+      StrokeID: 2
+      ColorID: 1
+    - X: 331
+      Y: 171
+      StrokeID: 2
+      ColorID: 1
+    - X: 327
+      Y: 159
+      StrokeID: 2
+      ColorID: 1
+    - X: 320
+      Y: 145
+      StrokeID: 2
+      ColorID: 1
+    - X: 314
+      Y: 136
+      StrokeID: 2
+      ColorID: 1
+    - X: 294
+      Y: 118
+      StrokeID: 2
+      ColorID: 1
+    - X: 274
+      Y: 106
+      StrokeID: 2
+      ColorID: 1
+    - X: 255
+      Y: 101
+      StrokeID: 2
+      ColorID: 1
+    - X: 239
+      Y: 98
+      StrokeID: 2
+      ColorID: 1
+    - X: 225
+      Y: 96
+      StrokeID: 2
+      ColorID: 1
+    - X: 214
+      Y: 96
+      StrokeID: 2
+      ColorID: 1
+    - X: 206
+      Y: 98
+      StrokeID: 2
+      ColorID: 1
+    - X: 200
+      Y: 99
+      StrokeID: 2
+      ColorID: 1
+    - X: 172
+      Y: 95
+      StrokeID: 3
+      ColorID: 1
+    - X: 175
+      Y: 88
+      StrokeID: 3
+      ColorID: 1
+    - X: 175
+      Y: 84
+      StrokeID: 3
+      ColorID: 1
+    - X: 175
+      Y: 73
+      StrokeID: 3
+      ColorID: 1
+    - X: 178
+      Y: 68
+      StrokeID: 3
+      ColorID: 1
+    - X: 185
+      Y: 65
+      StrokeID: 3
+      ColorID: 1
+    - X: 190
+      Y: 64
+      StrokeID: 3
+      ColorID: 1
+    - X: 196
+      Y: 64
+      StrokeID: 3
+      ColorID: 1
+    - X: 207
+      Y: 66
+      StrokeID: 3
+      ColorID: 1
+    - X: 215
+      Y: 68
+      StrokeID: 3
+      ColorID: 1
+    - X: 222
+      Y: 71
+      StrokeID: 3
+      ColorID: 1
+    - X: 226
+      Y: 85
+      StrokeID: 3
+      ColorID: 1
+    - X: 225
+      Y: 93
+      StrokeID: 3
+      ColorID: 1
+    strokeCount: 4
+    colorMap: -1:9587,1:4,-1:1,1:2,-1:247,1:12,-1:241,1:20,-1:233,1:27,-1:229,1:29,-1:226,1:32,-1:224,1:32,-1:224,1:32,-1:223,1:34,-1:222,1:34,-1:222,1:34,-1:222,1:34,-1:222,1:35,-1:222,1:34,-1:221,1:36,-1:220,1:36,-1:220,1:36,-1:219,1:37,-1:219,1:36,-1:220,1:36,-1:211,1:49,-1:205,1:54,-1:199,1:65,-1:189,1:72,-1:183,1:74,-1:179,1:82,-1:171,1:88,-1:167,1:91,-1:164,1:94,-1:161,1:96,-1:158,1:99,-1:155,1:104,-1:151,1:106,-1:148,1:110,-1:145,1:112,-1:143,1:114,-1:141,1:116,-1:139,1:119,-1:137,1:119,-1:136,1:122,-1:133,1:123,-1:132,1:125,-1:130,1:128,-1:128,1:129,-1:126,1:55,3:1,1:75,-1:124,1:55,3:3,1:75,-1:123,1:55,3:3,1:76,-1:121,1:56,3:3,1:77,-1:119,1:56,3:5,1:76,-1:119,1:56,3:6,1:75,-1:118,1:56,3:7,1:76,-1:116,1:56,3:9,1:76,-1:114,1:57,3:10,1:76,-1:113,1:56,3:11,1:76,-1:113,1:56,3:12,1:75,-1:111,1:57,3:14,1:75,-1:110,1:56,3:16,1:74,-1:109,1:57,3:17,1:74,-1:108,1:56,3:19,1:74,-1:106,1:57,3:21,1:72,-1:105,1:57,3:23,1:71,-1:105,1:56,3:26,1:69,-1:104,1:56,3:29,1:68,-1:103,1:56,3:31,1:66,-1:102,1:56,3:34,1:64,-1:102,1:55,3:37,1:63,-1:100,1:55,3:40,1:61,-1:100,1:54,3:44,1:59,-1:99,1:54,3:46,1:57,-1:98,1:54,3:49,1:55,-1:97,1:54,3:53,1:52,-1:97,1:53,3:59,1:47,-1:97,1:52,3:63,1:44,-1:97,1:51,3:69,1:40,-1:95,1:52,3:73,1:36,-1:95,1:51,3:76,1:34,-1:95,1:50,3:79,1:33,-1:94,1:49,3:82,1:31,-1:94,1:48,3:84,1:30,-1:94,1:47,3:85,-1:2,1:28,-1:93,1:47,3:86,-1:4,1:26,-1:93,1:46,3:86,-1:6,1:25,-1:93,1:45,3:87,-1:8,1:23,-1:92,1:45,3:87,-1:9,1:23,-1:92,1:44,3:89,-1:9,1:22,-1:92,1:43,3:90,-1:11,1:20,-1:92,1:43,3:91,-1:10,1:20,-1:92,1:42,3:92,-1:11,1:19,-1:93,1:41,3:92,-1:11,1:19,-1:92,1:41,3:93,-1:12,1:18,-1:92,1:40,3:95,-1:12,1:17,-1:92,1:40,3:95,-1:13,1:16,-1:92,1:39,3:96,-1:13,1:16,-1:92,1:39,3:96,-1:14,1:15,-1:92,1:38,3:97,-1:15,1:14,-1:92,1:37,3:98,-1:15,1:14,-1:92,1:37,3:98,-1:16,1:13,-1:92,1:36,3:99,-1:16,1:13,-1:92,1:36,3:100,-1:16,1:12,-1:92,1:35,3:100,-1:17,1:11,-1:93,1:35,3:101,-1:16,1:12,-1:92,1:33,3:103,-1:16,1:12,-1:92,1:33,3:103,-1:17,1:11,-1:92,1:32,3:104,-1:17,1:10,-1:93,1:32,3:103,-1:18,1:10,-1:93,1:31,3:104,-1:18,1:10,-1:93,1:31,3:104,-1:18,1:9,-1:95,1:29,3:105,-1:19,1:3,-1:1,1:4,-1:94,1:30,3:105,-1:18,1:9,-1:94,1:29,3:105,-1:20,1:8,-1:94,1:29,3:104,-1:21,1:8,-1:94,1:29,3:104,-1:21,1:8,-1:94,1:28,3:106,-1:20,1:7,-1:96,1:27,3:106,-1:21,1:6,-1:96,1:27,3:106,-1:20,1:7,-1:96,1:27,3:106,-1:21,1:5,-1:98,1:25,3:106,-1:22,1:5,-1:98,1:25,3:107,-1:21,1:5,-1:98,1:25,3:107,-1:21,1:4,-1:99,1:25,3:107,-1:22,1:2,-1:100,1:24,-1:1,3:107,-1:125,1:23,-1:1,3:107,-1:125,1:23,-1:2,3:106,-1:125,1:23,-1:2,3:106,-1:125,1:22,-1:5,3:104,-1:126,1:21,-1:6,3:103,-1:126,1:21,-1:8,3:101,-1:127,1:20,-1:10,3:99,-1:127,1:20,-1:10,3:99,-1:127,1:19,-1:11,3:99,-1:128,1:18,-1:10,3:99,-1:129,1:17,-1:11,3:99,-1:129,1:17,-1:11,3:98,-1:130,1:17,-1:10,3:99,-1:131,1:16,-1:10,3:98,-1:133,1:14,-1:12,3:96,-1:134,1:14,-1:12,3:95,-1:136,1:12,-1:14,3:92,-1:139,1:11,-1:14,3:93,-1:138,1:11,-1:15,3:92,-1:139,1:10,-1:15,3:92,-1:140,1:8,-1:18,3:90,-1:141,1:7,-1:18,3:90,-1:142,1:5,-1:19,3:90,-1:143,1:4,-1:19,3:90,-1:165,3:91,-1:165,3:91,-1:164,3:92,-1:164,3:92,-1:164,3:92,-1:165,3:91,-1:165,3:91,-1:165,3:91,-1:166,3:90,-1:166,3:89,-1:167,3:89,-1:167,3:88,-1:169,3:87,-1:169,3:86,-1:171,3:85,-1:172,3:83,-1:174,3:81,-1:177,3:78,-1:179,3:74,-1:181,3:74,-1:183,3:73,-1:183,3:72,-1:184,3:73,-1:183,3:72,-1:184,3:73,-1:183,3:73,-1:184,3:72,-1:184,3:72,-1:185,3:71,-1:185,3:70,-1:187,3:69,-1:188,3:68,-1:189,3:67,-1:189,3:66,-1:192,3:63,-1:194,3:62,-1:194,3:61,-1:195,3:60,-1:196,3:59,-1:197,3:56,-1:201,3:55,-1:201,3:55,-1:202,3:54,-1:203,3:53,-1:203,3:53,-1:204,3:52,-1:205,3:50,-1:207,3:48,-1:210,3:46,-1:211,3:45,-1:212,3:43,-1:214,3:40,-1:218,3:37,-1:223,3:32,-1:224,3:30,-1:226,3:23,-1:1,3:4,-1:230,3:18,-1:239,3:16,-1:241,3:13,-1:246,3:7,-1:3713
+    colorMapSize: 256
+    editData:
+      complete: 1
+      strokeRadii: 03000000030000000300000003000000
+      fills:
+      - order: 1
+        x: 222
+        y: 259
+        color: 3
+      - order: 4
+        x: 163
+        y: 152
+        color: 1
+      - order: 4
+        x: 144
+        y: 121
+        color: 1
+      - order: 4
+        x: 239
+        y: 136
+        color: 1
+      - order: 4
+        x: 301
+        y: 146
+        color: 1
+      - order: 4
+        x: 200
+        y: 86
+        color: 1
+  autoMirror: 1
+  shapeWeight: 0.4
+  missingPartCap: 0.5
+  minShape: 0.5
+  shapeCap: 0.5
+  roundnessCap: 0.5
+  parts: []
+  defaultShadeBlock: 0
+  shadeParts:
+  - name: cob
+    colors:
+    - yellow
+    block: 1
+    onTopOf: 
+    detail: 0
+    flatHighlight: 0
+  - name: leaves
+    colors:
+    - green
+    block: 5
+    onTopOf: cob
+    detail: 0
+    flatHighlight: 0
+  shapeMaxDistance: 1
+  detailWeight: 0.2
+  detailMaxDistance: 0.6
+  detailTolerance: 0.12
+  detailRotation: 15
+  detailStretch: 0.08
+  spikyDetailCredit: 0.9
+  minColorCoverage: 0.6
+  rivalMargin: 0.05
+  colorMap: -1:11128,1:8,-1:1,1:8,-1:235,1:22,-1:231,1:26,-1:229,1:27,-1:229,1:27,-1:228,1:28,-1:227,1:29,-1:228,1:28,-1:227,1:29,-1:227,1:29,-1:227,1:29,-1:227,1:29,-1:227,1:28,-1:228,1:29,-1:227,1:29,-1:227,1:28,-1:228,1:28,-1:228,1:28,-1:228,1:28,-1:228,1:28,-1:228,1:28,-1:228,1:28,-1:228,1:28,-1:228,1:30,-1:226,1:34,-1:221,1:38,-1:218,1:40,-1:216,1:41,-1:213,1:1,-1:1,1:43,-1:210,1:47,-1:206,1:52,-1:200,1:58,-1:198,1:58,-1:195,1:63,-1:191,1:66,-1:188,1:69,-1:185,1:73,-1:183,1:73,-1:180,1:77,-1:178,1:79,-1:176,1:81,-1:174,1:82,-1:173,1:42,3:1,1:42,-1:170,1:43,3:1,1:42,-1:169,1:43,3:2,1:43,-1:167,1:44,3:3,1:42,-1:166,1:45,3:2,1:44,-1:165,1:45,3:3,1:44,-1:163,1:44,2:2,3:3,1:44,-1:162,1:44,2:3,3:3,1:45,-1:160,1:45,2:3,3:3,1:45,-1:159,1:46,2:3,3:3,1:46,-1:157,1:47,2:3,3:3,1:47,-1:156,1:47,2:3,3:4,1:46,-1:155,1:48,2:3,3:4,1:46,-1:155,1:47,2:4,3:4,1:47,-1:152,1:48,3:1,2:4,3:5,1:46,-1:152,1:48,3:1,2:4,3:5,1:47,-1:150,1:48,3:2,2:4,3:5,1:48,-1:149,1:48,3:2,2:4,3:5,1:48,-1:148,1:48,3:3,2:4,3:6,1:47,-1:147,1:49,3:1,2:11,3:1,1:48,-1:146,1:48,3:1,2:13,3:1,1:47,-1:145,1:49,2:15,1:48,-1:143,1:49,3:5,2:9,3:2,1:49,-1:142,1:48,3:6,2:3,3:8,1:49,-1:141,1:49,3:6,2:3,3:9,1:48,-1:141,1:48,3:7,2:3,3:9,1:49,-1:140,1:48,3:7,2:3,3:9,2:1,1:47,-1:140,1:48,3:8,2:3,3:9,2:2,1:47,-1:139,1:48,3:8,2:3,3:8,2:3,1:48,-1:137,1:48,3:9,2:3,3:8,2:3,1:48,-1:137,1:46,2:1,3:10,2:3,3:8,2:4,1:47,-1:137,1:45,2:3,3:9,2:3,3:8,2:4,1:47,-1:137,1:45,2:7,3:5,2:3,3:8,2:4,3:1,1:47,-1:135,1:46,2:22,3:1,2:4,3:1,1:47,-1:135,1:46,2:27,3:2,1:46,-1:135,1:45,2:29,3:1,1:46,-1:134,1:45,3:1,2:4,3:8,2:4,3:2,2:10,3:3,1:45,-1:134,1:45,3:1,2:4,3:8,2:3,3:9,2:3,3:4,1:45,-1:133,1:45,3:2,2:3,3:9,2:3,3:9,2:3,3:5,1:44,-1:133,1:44,3:3,2:3,3:9,2:3,3:9,2:3,3:6,1:43,-1:133,1:44,3:3,2:3,3:9,2:3,3:9,2:3,3:6,1:43,-1:133,1:44,3:3,2:3,3:9,2:3,3:9,2:3,3:7,1:42,-1:132,1:44,3:4,2:3,3:9,2:3,3:9,2:3,3:8,1:41,-1:132,1:43,3:5,2:3,3:9,2:3,3:9,2:3,3:8,1:41,-1:132,1:41,2:10,3:8,2:4,3:9,2:3,3:9,1:40,-1:132,1:40,2:23,3:9,2:3,3:9,1:40,-1:132,1:41,2:43,3:1,1:39,-1:131,1:41,3:3,2:42,3:1,1:38,-1:131,1:41,3:8,2:3,3:7,2:26,3:3,1:37,-1:131,1:38,2:2,3:9,2:3,3:8,2:4,3:9,2:3,3:12,1:37,-1:130,1:39,2:3,3:8,2:3,3:8,2:3,3:10,2:3,3:13,1:36,-1:130,1:39,2:3,3:8,2:3,3:8,2:3,3:9,2:3,3:15,1:35,-1:130,1:39,2:3,3:8,2:3,3:8,2:3,3:9,2:3,3:16,1:34,-1:130,1:38,2:4,3:8,2:3,3:8,2:3,3:9,2:3,3:14,2:3,1:33,-1:130,1:38,2:4,3:8,2:3,3:7,2:4,3:9,2:3,3:14,2:3,1:33,-1:130,1:37,3:1,2:3,3:9,2:3,3:7,2:4,3:9,2:3,3:14,2:3,3:1,1:32,-1:129,1:38,3:1,2:3,3:9,2:3,3:7,2:4,3:9,2:3,3:14,2:3,3:2,1:31,-1:129,1:37,3:1,2:4,3:9,2:3,3:7,2:4,3:9,2:3,3:14,2:3,3:3,1:30,-1:129,1:36,2:20,3:5,2:4,3:9,2:3,3:14,2:3,3:4,1:29,-1:129,1:33,3:1,1:1,2:31,3:8,2:3,3:14,2:3,3:5,1:28,-1:129,1:32,3:3,2:44,3:12,2:3,3:6,1:27,-1:129,1:32,3:7,2:3,3:6,2:42,3:1,2:3,3:7,1:26,-1:129,1:32,3:7,2:3,3:9,2:3,3:7,2:3,3:1,2:29,3:8,1:24,-1:129,1:33,3:7,2:3,3:9,2:3,3:7,2:3,3:8,2:28,3:3,1:24,-1:128,1:31,-1:2,3:7,2:3,3:9,2:3,3:7,2:3,3:9,2:4,3:8,2:16,3:3,1:23,-1:128,1:30,-1:3,3:7,2:3,3:9,2:3,3:7,2:3,3:9,2:4,3:13,2:11,3:2,2:2,1:22,-1:128,1:30,-1:3,3:7,2:3,3:9,2:3,3:7,2:3,3:9,2:4,3:13,2:4,3:3,2:3,3:2,2:3,3:3,1:19,-1:128,1:28,-1:5,3:7,2:3,3:8,2:4,3:7,2:3,3:9,2:4,3:13,2:4,3:7,2:4,3:5,1:17,-1:129,1:26,-1:6,3:7,2:3,3:8,2:4,3:7,2:3,3:9,2:4,3:13,2:4,3:7,2:4,3:4,1:18,-1:128,1:25,-1:8,3:6,2:3,3:9,2:4,3:7,2:3,3:9,2:4,3:13,2:4,3:7,2:4,3:5,1:16,-1:129,1:23,-1:10,3:2,2:11,3:5,2:4,3:7,2:3,3:9,2:4,3:13,2:3,3:8,2:4,3:5,-1:1,1:15,-1:129,1:22,-1:11,3:1,2:21,3:6,2:4,3:9,2:4,3:13,2:3,3:8,2:4,3:5,-1:2,1:14,-1:129,1:19,-1:14,3:2,2:32,3:7,2:3,3:14,2:3,3:8,2:4,3:5,-1:5,1:11,-1:129,1:14,-1:19,3:6,2:3,3:4,2:26,3:2,2:3,3:14,2:3,3:8,2:4,3:5,-1:7,1:9,-1:130,1:12,-1:20,3:6,2:3,3:8,2:36,3:5,2:3,3:8,2:4,3:5,-1:8,1:8,-1:131,1:7,-1:24,3:6,2:3,3:9,2:3,3:7,2:34,3:7,2:3,3:5,-1:12,1:5,-1:162,3:6,2:3,3:9,2:3,3:7,2:3,3:7,2:29,3:2,2:3,3:5,-1:14,1:1,-1:164,3:6,2:3,3:9,2:3,3:7,2:3,3:10,2:3,3:1,2:33,-1:178,3:6,2:3,3:8,2:4,3:7,2:3,3:10,2:3,3:13,2:22,-1:177,3:5,2:4,3:8,2:3,3:8,2:3,3:10,2:3,3:13,2:4,3:5,2:12,-1:179,3:4,2:4,3:8,2:3,3:8,2:3,3:9,2:4,3:13,2:4,3:8,2:9,-1:179,3:4,2:4,3:8,2:3,3:7,2:4,3:9,2:4,3:13,2:4,3:8,2:3,3:4,-1:181,3:4,2:4,3:8,2:3,3:7,2:4,3:9,2:4,3:13,2:4,3:8,2:3,3:3,-1:182,3:4,2:4,3:8,2:3,3:7,2:4,3:9,2:4,3:13,2:4,3:8,2:3,3:3,-1:182,3:4,2:4,3:8,2:3,3:7,2:4,3:9,2:4,3:13,2:4,3:8,2:3,3:3,-1:182,2:45,3:11,2:4,3:8,2:3,3:2,-1:182,2:64,3:5,2:3,3:1,-1:183,2:67,3:2,2:3,3:1,-1:184,2:20,3:6,2:45,3:1,-1:185,3:4,2:3,3:7,2:4,3:7,2:3,3:9,2:4,3:14,2:18,-1:183,3:3,2:4,3:7,2:4,3:7,2:3,3:9,2:4,3:14,2:3,3:6,2:9,-1:183,3:3,2:4,3:7,2:4,3:7,2:3,3:9,2:4,3:14,2:3,3:8,2:7,-1:184,3:2,2:4,3:7,2:3,3:8,2:3,3:9,2:4,3:14,2:3,3:8,2:4,-1:187,3:2,2:4,3:7,2:3,3:8,2:3,3:9,2:4,3:14,2:3,3:8,2:4,-1:188,3:1,2:4,3:7,2:3,3:7,2:4,3:9,2:4,3:14,2:3,3:8,2:4,-1:188,3:1,2:4,3:7,2:3,3:7,2:4,3:9,2:4,3:14,2:3,3:8,2:4,-1:188,3:1,2:4,3:7,2:3,3:7,2:4,3:9,2:4,3:14,2:3,3:8,2:4,-1:189,2:4,3:7,2:3,3:7,2:4,3:9,2:4,3:14,2:3,3:8,2:4,-1:189,2:4,3:7,2:3,3:7,2:4,3:9,2:4,3:14,2:3,3:8,2:4,-1:189,2:4,3:7,2:3,3:7,2:4,3:9,2:4,3:13,2:4,3:8,2:4,-1:190,2:2,3:8,2:3,3:7,2:4,3:9,2:4,3:13,2:3,3:9,2:4,-1:191,3:9,2:3,3:7,2:4,3:9,2:4,3:13,2:3,3:10,2:2,-1:192,3:1,2:1,3:7,2:3,3:7,2:4,3:9,2:4,3:13,2:3,3:11,-1:193,2:36,3:13,2:3,3:11,-1:193,2:37,3:12,2:3,3:10,-1:195,2:46,3:2,2:3,3:10,-1:195,3:8,2:3,3:6,2:4,3:7,2:28,3:5,-1:196,3:7,2:3,3:6,2:4,3:10,2:4,3:1,2:22,3:2,-1:198,3:6,2:3,3:6,2:4,3:10,2:4,3:5,2:19,3:1,-1:198,3:5,2:4,3:6,2:4,3:10,2:4,3:12,2:4,3:2,2:6,-1:200,3:4,2:4,3:6,2:4,3:10,2:4,3:12,2:4,3:5,2:2,3:1,-1:200,3:4,2:4,3:6,2:4,3:10,2:4,3:12,2:4,3:7,-1:202,3:3,2:4,3:6,2:4,3:10,2:3,3:13,2:4,3:6,-1:204,3:2,2:3,3:7,2:4,3:10,2:3,3:13,2:4,3:6,-1:204,3:2,2:3,3:7,2:3,3:11,2:3,3:13,2:4,3:5,-1:206,3:1,2:3,3:7,2:3,3:11,2:3,3:13,2:4,3:5,-1:207,2:14,3:10,2:3,3:13,2:4,3:4,-1:207,2:28,3:13,2:3,3:4,-1:209,2:46,3:1,-1:211,3:6,2:39,-1:212,3:7,2:3,3:8,2:25,-1:214,3:6,2:3,3:11,2:22,-1:214,3:6,2:3,3:11,2:3,3:12,2:4,3:2,-1:216,3:4,2:4,3:10,2:4,3:12,2:4,3:1,-1:218,3:3,2:4,3:10,2:4,3:12,2:3,3:1,-1:220,3:2,2:4,3:10,2:4,3:12,2:3,3:1,-1:220,3:2,2:4,3:8,2:8,3:9,2:3,3:1,-1:222,3:1,2:4,3:2,2:22,3:1,2:3,3:1,-1:223,2:33,-1:224,2:1,3:1,2:10,3:1,2:4,3:1,2:15,-1:223,2:7,3:6,2:4,3:6,2:9,-1:224,2:4,3:9,2:4,3:11,-1:229,2:1,-1:2,3:9,2:4,3:10,-1:233,3:9,2:3,3:10,-1:235,3:8,2:3,3:9,-1:236,3:8,2:3,3:8,-1:239,3:6,2:3,3:7,-1:241,3:5,2:3,3:5,-1:244,3:4,2:3,3:4,-1:249,2:2,3:2,-1:8062
+  colorMapSize: 256
+  editData:
+    complete: 0
+    strokeRadii: 
+    fills: []
+  notes: 

@@ -16,41 +16,81 @@ MonoBehaviour:
   - name: Red
     color:
       serializedVersion: 2
-      rgba: 4280821980
+      rgba: 4278190335
+    customShadow: 1
+    shadowColor:
+      serializedVersion: 2
+      rgba: 4278190312
   - name: Green
     color:
       serializedVersion: 2
       rgba: 4282165830
+    customShadow: 1
+    shadowColor:
+      serializedVersion: 2
+      rgba: 4279597122
   - name: Orange
     color:
       serializedVersion: 2
-      rgba: 4280192240
+      rgba: 4278215423
+    customShadow: 1
+    shadowColor:
+      serializedVersion: 2
+      rgba: 4278213096
   - name: Yellow
     color:
       serializedVersion: 2
-      rgba: 4280866810
+      rgba: 4278246399
+    customShadow: 1
+    shadowColor:
+      serializedVersion: 2
+      rgba: 4278429673
   - name: Dark Green
     color:
       serializedVersion: 2
       rgba: 4280837150
+    customShadow: 0
+    shadowColor:
+      serializedVersion: 2
+      rgba: 0
   - name: Brown
     color:
       serializedVersion: 2
       rgba: 4280829550
+    customShadow: 0
+    shadowColor:
+      serializedVersion: 2
+      rgba: 0
   - name: Pink
     color:
       serializedVersion: 2
       rgba: 4289372405
+    customShadow: 0
+    shadowColor:
+      serializedVersion: 2
+      rgba: 0
   - name: Purple
     color:
       serializedVersion: 2
       rgba: 4288035960
+    customShadow: 0
+    shadowColor:
+      serializedVersion: 2
+      rgba: 0
   - name: Blue
     color:
       serializedVersion: 2
       rgba: 4291325500
+    customShadow: 0
+    shadowColor:
+      serializedVersion: 2
+      rgba: 0
   - name: Black
     color:
       serializedVersion: 2
       rgba: 4278190080
+    customShadow: 0
+    shadowColor:
+      serializedVersion: 2
+      rgba: 0
   tolerance: 0.25

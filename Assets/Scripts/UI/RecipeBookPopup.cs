@@ -14,7 +14,6 @@ public class RecipeBookPopup : MonoBehaviour
     [SerializeField] private GameObject contentRoot;        // object Content
     [SerializeField] private Image drawingImage;
     [SerializeField] private Image stepsImage;
-    [SerializeField] private Image passImage;
     [SerializeField] private Image failImage;
     [SerializeField] private Transform colorList;
     [SerializeField] private Image colorDotPrefab;
@@ -74,7 +73,6 @@ public class RecipeBookPopup : MonoBehaviour
             titleText.text = string.IsNullOrEmpty(ing.displayName) ? ing.ingredientId : ing.displayName;
             SetSprite(drawingImage, ing.icon);
             SetSprite(stepsImage, ing.stepsImage);
-            SetSprite(passImage, ing.passExample);
             SetSprite(failImage, ing.failExample);
             FillColors(ing.colors);
         }

@@ -49,6 +49,32 @@ namespace ColorFood.Data
     }
 
     /// <summary>
+    /// Một lần đổ thùng sơn trong Template Recorder: tại điểm (x, y) của canvas recorder,
+    /// làm sau <see cref="order"/> nét đầu tiên, bằng màu <see cref="color"/>.
+    /// </summary>
+    [System.Serializable]
+    public struct RecordedFill
+    {
+        public int order;
+        public float x, y;
+        public int color;
+    }
+
+    /// <summary>
+    /// Dữ liệu để Template Recorder dựng lại mẫu CHÍNH XÁC như lúc vẽ (không dùng ảnh màu đã
+    /// thu nhỏ làm lớp nền — tránh nhòe khi nạp lại). Không dùng khi chấm điểm.
+    /// </summary>
+    [System.Serializable]
+    public class RecorderEditData
+    {
+        [Tooltip("true = mẫu dựng lại được hoàn toàn từ nét + các lần đổ thùng sơn.")]
+        public bool complete;
+        [Tooltip("Bán kính bút của từng nét (chỉ số = StrokeID).")]
+        public int[] strokeRadii = new int[0];
+        public RecordedFill[] fills = new RecordedFill[0];
+    }
+
+    /// <summary>
     /// Một nét vẽ mẫu PHỤ của nguyên liệu (cách vẽ khác: nhìn nghiêng, cắt
     /// lát, số nét khác…). Điểm thô, cùng hệ tọa độ với rawPoints.
     /// </summary>
@@ -62,6 +88,7 @@ namespace ColorFood.Data
         [Tooltip("Ảnh màu của mẫu (ColorSketch.ToRle) — do Template Recorder ghi khi vẽ có màu.")]
         [HideInInspector] public string colorMap = "";
         [HideInInspector] public int colorMapSize;
+        [HideInInspector] public RecorderEditData editData = new RecorderEditData();
 
         public bool IsValid => rawPoints != null && rawPoints.Length >= 2;
     }
@@ -198,6 +225,8 @@ namespace ColorFood.Data
                  "Trống = mẫu chỉ có nét: chỉ chấm hình, không chấm màu.")]
         [HideInInspector] public string colorMap = "";
         [HideInInspector] public int colorMapSize;
+        [Tooltip("Dữ liệu dựng lại mẫu 1 trong Template Recorder (bán kính nét, các lần đổ thùng sơn).")]
+        [HideInInspector] public RecorderEditData editData = new RecorderEditData();
 
         [TextArea]
         public string notes;
@@ -340,15 +369,34 @@ namespace ColorFood.Data
         {
             string rle = sketch != null ? sketch.ToRle() : "";
             int size = sketch != null ? sketch.Size : 0;
-            if (index == 0) { rawPoints = points; strokeCount = strokes; colorMap = rle; colorMapSize = size; }
+            // nét đổi → dữ liệu dựng lại cũ không còn đúng (Template Recorder ghi lại ngay sau đó)
+            if (index == 0) { rawPoints = points; strokeCount = strokes; colorMap = rle; colorMapSize = size; editData = new RecorderEditData(); }
             else
             {
+                extraVariants[index - 1].editData = new RecorderEditData();
                 extraVariants[index - 1].rawPoints = points;
                 extraVariants[index - 1].strokeCount = strokes;
                 extraVariants[index - 1].colorMap = rle;
                 extraVariants[index - 1].colorMapSize = size;
             }
             InvalidateCache();
+        }
+
+        /// <summary>Dữ liệu dựng lại của một mẫu cho Template Recorder (null = không có / mẫu cũ).</summary>
+        public RecorderEditData GetVariantEditData(int index)
+        {
+            if (index < 0 || index >= VariantCount) return null;
+            RecorderEditData d = index == 0 ? editData : extraVariants[index - 1].editData;
+            return d != null && d.complete ? d : null;
+        }
+
+        /// <summary>Ghi dữ liệu dựng lại của một mẫu (null = xóa: mẫu sẽ nạp lại theo ảnh màu).</summary>
+        public void SetVariantEditData(int index, RecorderEditData data)
+        {
+            if (index < 0 || index >= VariantCount) return;
+            if (data == null) data = new RecorderEditData();
+            if (index == 0) editData = data;
+            else extraVariants[index - 1].editData = data;
         }
 
         /// <summary>Thêm một mẫu mới, trả về chỉ số của nó. Mẫu chính còn trống thì điền vào đó.</summary>
@@ -389,6 +437,7 @@ namespace ColorFood.Data
                 strokeCount = list[0].strokeCount;
                 colorMap = list[0].colorMap;
                 colorMapSize = list[0].colorMapSize;
+                editData = list[0].editData;
                 list.RemoveAt(0);
             }
             else list.RemoveAt(index - 1);

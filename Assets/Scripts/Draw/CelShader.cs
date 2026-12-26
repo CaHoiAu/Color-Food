@@ -41,7 +41,7 @@ namespace ColorFood.Drawing
 
         /// <summary>Độ làm mượt mép (× kích thước một ô ảnh màu). Lớn hơn = mép tròn trịa hơn nhưng
         /// góc nhọn (đầu cuống, mép lá) bị bo tròn hơn.</summary>
-        public static float EdgeSmooth = 5f;
+        public static float EdgeSmooth = 2f;
 
         private const int MinComponent = 30;            // mảnh nhỏ hơn (pixel) bỏ qua đổ bóng
         // VIỀN = TỐI giảm sáng 40% (cùng hue): đủ tối để không lẫn với vùng bóng
@@ -278,8 +278,12 @@ namespace ColorFood.Drawing
             // ---------- 6. Tô màu ----------
             var tones = new Dictionary<int, Tones>();
             foreach (int c in ids)
+            {
+                Color32? shadow = null;
+                if (palette != null && palette.TryShadowOf(c, out Color32 sh)) shadow = sh;   // Custom Shadow trong palette
                 tones[c] = MakeTones(palette != null && c >= 0 && c < palette.Count
-                    ? (Color)palette.ColorOf(c) : new Color(0.35f, 0.35f, 0.35f));
+                    ? (Color)palette.ColorOf(c) : new Color(0.35f, 0.35f, 0.35f), shadow);
+            }
 
             // 6a. Điểm bên trong hình
             for (int i = 0; i < N; i++)
@@ -504,12 +508,19 @@ namespace ColorFood.Drawing
         // Màu (HSV, theo mục 3 của quy tắc)
         // =====================================================================
 
-        private static Tones MakeTones(Color c)
+        /// <param name="shadow">Màu TỐI tự chọn (Custom Shadow trong palette); null = tự tính.
+        /// TỐI SÂU và VIỀN suy ra từ màu TỐI này.</param>
+        private static Tones MakeTones(Color c, Color32? shadow = null)
         {
             Color.RGBToHSV(c, out float h, out float s, out float v);
             h *= 360f;
             float dh, ds, dv;
-            if (s < 0.15f) { dh = 250f; ds = 0.12f; dv = v * 0.82f; }             // trắng / kem → xám tím
+            if (shadow.HasValue)
+            {
+                Color.RGBToHSV(shadow.Value, out dh, out ds, out dv);
+                dh *= 360f;
+            }
+            else if (s < 0.15f) { dh = 250f; ds = 0.12f; dv = v * 0.82f; }        // trắng / kem → xám tím
             else
             {
                 dh = h >= 30f && h <= 70f ? Mathf.Repeat(h - 15f, 360f) : Toward(h, 240f, 15f);
@@ -521,7 +532,7 @@ namespace ColorFood.Drawing
             return new Tones
             {
                 Base = c,
-                Dark = Hsv(dh, ds, dv),
+                Dark = shadow.HasValue ? shadow.Value : Hsv(dh, ds, dv),
                 Light = Hsv(lh, ls, lv),
                 Deep = Hsv(dh, ds, dv * 0.87f),
                 Outline = Hsv(dh, Mathf.Min(1f, ds + 0.05f), dv * OutlineDarken),

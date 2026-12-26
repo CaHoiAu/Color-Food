@@ -17,9 +17,8 @@ MonoBehaviour:
   icon: {fileID: -3962807554240710951, guid: 89cb3b7d24ddb154fb4fa4a72b50305e, type: 3}
   shapeType: 1
   unlockLevel: 1
-  stepsImage: {fileID: 0}
-  passExample: {fileID: 0}
-  failExample: {fileID: 0}
+  stepsImage: {fileID: 21300000, guid: fa34a64445d16934a99a653841097c7b, type: 3}
+  failExample: {fileID: 21300000, guid: 4b645704b5d894242802473e756bd851, type: 3}
   colors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 0, g: 1, b: 0.023376703, a: 1}

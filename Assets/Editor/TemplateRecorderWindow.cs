@@ -777,6 +777,26 @@ namespace ColorFood.EditorTools
             return paint;
         }
 
+        /// <summary>
+        /// Dữ liệu để lần sau nạp lại dựng đúng hình: bán kính từng nét + các lần đổ thùng sơn.
+        /// Bản phác còn lớp nền cũ (mẫu lưu bằng bản cũ, chưa vẽ lại) thì không dựng lại được
+        /// từ nét → trả về null, lần sau vẫn nạp theo ảnh màu.
+        /// </summary>
+        private static RecorderEditData MakeEditData(Sketch s)
+        {
+            if (s.BasePaint != null) return null;
+            int n = s.StrokeCount;
+            var radii = new int[n];
+            for (int k = 0; k < n; k++) radii[k] = s.RadiusOf(k);
+            var fills = new RecordedFill[s.Fills.Count];
+            for (int k = 0; k < fills.Length; k++)
+            {
+                FillAction f = s.Fills[k];
+                fills[k] = new RecordedFill { order = f.Order, x = f.X, y = f.Y, color = f.ColorId };
+            }
+            return new RecorderEditData { complete = true, strokeRadii = radii, fills = fills };
+        }
+
         private void LoadFromAsset(IngredientTemplate asset, int variant)
         {
             if (asset == null) return;
@@ -793,12 +813,31 @@ namespace ColorFood.EditorTools
             if (points != null)
                 _record.Points.AddRange(points);
 
-            // Mẫu có màu: ảnh màu đã lưu (gồm cả vùng đổ thùng sơn) làm lớp nền, nét vẽ chồng lên
             ColorSketch saved = asset.GetVariantSketch(variant);
-            if (saved != null) _record.BasePaint = Upscale(saved, (int)CanvasSize);
+            RecorderEditData edit = asset.GetVariantEditData(variant);
+            if (edit != null)
+            {
+                // Mẫu lưu bằng bản mới: dựng lại CHÍNH XÁC từ nét (đúng bán kính) + các lần đổ
+                // thùng sơn, không dùng ảnh màu đã thu nhỏ → sắc nét như lúc vẽ, không nhòe dần
+                if (edit.strokeRadii != null)
+                    for (int k = 0; k < edit.strokeRadii.Length; k++)
+                        if (edit.strokeRadii[k] > 0) _record.Radius[k] = edit.strokeRadii[k];
+                if (edit.fills != null)
+                    foreach (RecordedFill f in edit.fills)
+                        _record.Fills.Add(new FillAction { Order = f.order, X = f.x, Y = f.y, ColorId = f.color });
+            }
+            else if (saved != null)
+            {
+                // Mẫu cũ có màu: ảnh màu đã lưu (gồm cả vùng đổ thùng sơn) làm lớp nền, nét vẽ chồng
+                // lên. Ảnh này đã thu nhỏ nên hơi vỡ khối — vẽ lại từ đầu (Xóa hết) một lần để hết.
+                _record.BasePaint = Upscale(saved, (int)CanvasSize);
+                Debug.Log($"[TemplateRecorder] {asset.name} — {asset.GetVariantLabel(variant)} lưu bằng bản cũ: " +
+                          "nạp từ ảnh màu đã thu nhỏ nên hơi nhòe. Bấm 'Xóa hết', vẽ lại rồi Ghi đè một lần " +
+                          "để lần sau nạp lại sắc nét.");
+            }
 
             // Mẫu cũ chỉ có nét (không ảnh màu): ColorID trong điểm không có nghĩa — vẽ đen
-            if (saved == null)
+            if (saved == null && edit == null)
                 for (int i = 0; i < _record.Points.Count; i++)
                 {
                     Point p = _record.Points[i];
@@ -811,6 +850,7 @@ namespace ColorFood.EditorTools
             _record.StrokeId = _record.Points.Count == 0
                 ? 0
                 : _record.Points[_record.Points.Count - 1].StrokeID + 1;
+            _record.PreviewDirty = true;
 
             Repaint();
         }
@@ -873,6 +913,8 @@ namespace ColorFood.EditorTools
                 asset.SetVariant(0, points, _record.StrokeCount, sketch);
                 saved = 0;
             }
+
+            asset.SetVariantEditData(saved, MakeEditData(_record));
 
             if (writeInfo)
             {

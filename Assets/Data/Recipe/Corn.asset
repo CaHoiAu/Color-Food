@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97bb9396ed891934b9ece0c58b0f6417, type: 3}
+  m_Name: Corn
+  m_EditorClassIdentifier: 
+  dishName: Ramen Corn
+  dishImage: {fileID: -4277098982665048947, guid: 4f97dc6d476fd9742b3f2d56232b1920, type: 3}
+  ingredients:
+  - {fileID: 11400000, guid: 899b2dbd297bf6649a84b5e4ec3a894c, type: 2}

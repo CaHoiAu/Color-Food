@@ -20,6 +20,11 @@ namespace ColorFood.Data
         {
             public string name;
             public Color32 color;
+            [Tooltip("Tự chọn màu BÓNG TỐI cho màu này ở nguyên liệu hoàn chỉnh. Tắt = tự tính từ màu " +
+                     "(giảm sáng, xoay sắc độ về phía xanh lam; vàng / cam xoay về phía đỏ).")]
+            public bool customShadow;
+            [Tooltip("Màu bóng tối dùng khi bật Custom Shadow (vùng tối, bóng tiếp giáp).")]
+            public Color32 shadowColor;
         }
 
         public Entry[] entries = DefaultEntries();
@@ -47,6 +52,16 @@ namespace ColorFood.Data
         {
             if (id < 0 || id >= entries.Length) return new Color32(0, 0, 0, 0);
             return entries[id].color;
+        }
+
+        /// <summary>Màu bóng tối tự chọn của một màu (false = không chọn, để CelShader tự tính).</summary>
+        public bool TryShadowOf(int id, out Color32 shadow)
+        {
+            shadow = default;
+            if (id < 0 || id >= entries.Length || !entries[id].customShadow) return false;
+            shadow = entries[id].shadowColor;
+            shadow.a = 255;
+            return true;
         }
 
         public string NameOf(int id) => (id >= 0 && id < entries.Length) ? entries[id].name : "";
@@ -82,7 +97,7 @@ namespace ColorFood.Data
             _table = null;
         }
 
-        private void OnEnable()   => _table = null;
+        private void OnEnable() => _table = null;
         private void OnValidate() => _table = null;
     }
 }
