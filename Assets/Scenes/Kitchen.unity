@@ -306,7 +306,7 @@ RectTransform:
   m_Father: {fileID: 634958904}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.7, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1415,9 +1415,9 @@ RectTransform:
   - {fileID: 1054688634}
   - {fileID: 1211644456}
   - {fileID: 331741353}
-  - {fileID: 1239999328}
-  - {fileID: 1735793488}
   - {fileID: 399882881}
+  - {fileID: 1735793488}
+  - {fileID: 1239999328}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1533,13 +1533,14 @@ GameObject:
   m_Component:
   - component: {fileID: 399882881}
   - component: {fileID: 399882882}
+  - component: {fileID: 399882883}
   m_Layer: 5
   m_Name: SettingPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &399882881
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1569,6 +1570,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 399882880}
   m_CullTransparentMesh: 1
+--- !u!114 &399882883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 399882880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c56ff0a4c7dd85a4dadde9df75c13dd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  closeButton: {fileID: 1978803525}
+  backgroundButton: {fileID: 1256921294}
+  hideOnStart: 1
 --- !u!1 &436614223
 GameObject:
   m_ObjectHideFlags: 0
@@ -2289,7 +2305,7 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 6910038369887050292, guid: 9d90d570f33d72344b78851d3450dd0b, type: 3}
+    m_PressedSprite: {fileID: 1252802983476313010, guid: de74fd2197302654fa1bf6640b46f0e7, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -3727,8 +3743,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 208959675}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.7, y: 0}
+  m_AnchorMax: {x: 0.7, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 30, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6736,7 +6752,7 @@ RectTransform:
   m_Father: {fileID: 907428060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.7, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -7082,7 +7098,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 188, y: 29.08139}
+  m_AnchoredPosition: {x: 188, y: 37}
   m_SizeDelta: {x: 298.8601, y: 115.8372}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1578566695
@@ -7115,7 +7131,7 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: -6300704054862521410, guid: d7f2fed9f88623b4a93b6dd8466440c6, type: 3}
+    m_PressedSprite: {fileID: -9194268453456949873, guid: 5cda3b791b4263745adac704425e8815, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -7734,6 +7750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0be9610405f51e0448eff92dfdb6520e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  settingPopup: {fileID: 399882883}
   onSetting:
     m_PersistentCalls:
       m_Calls: []
@@ -9111,7 +9128,7 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: -936299713374733704, guid: dfd394919437b7a43a07bd64875eb1d8, type: 3}
+    m_PressedSprite: {fileID: -1163667073806642932, guid: aefdfa478241b7e409d070018c03ccb0, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -9861,8 +9878,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2054598411}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.7, y: 0}
+  m_AnchorMax: {x: 0.7, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 30, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

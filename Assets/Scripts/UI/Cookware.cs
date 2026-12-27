@@ -162,6 +162,24 @@ public class Cookware : MonoBehaviour
         return true;
     }
 
+    /// <summary>Đổ hết: bỏ nguyên liệu, món đang nấu / đã chín (vd sang ngày mới).</summary>
+    public void Clear()
+    {
+        foreach (var b in _contents) if (b.Image != null) Destroy(b.Image);
+        _contents.Clear();
+        _dish?.Dispose();
+        _dish = null;
+        _timer = 0f;
+        transform.localRotation = _restRotation;
+        ResetToIdle();
+    }
+
+    /// <summary>Đổ hết mọi nồi / chảo trong scene.</summary>
+    public static void ClearAll()
+    {
+        foreach (Cookware c in _all.ToArray()) if (c != null) c.Clear();
+    }
+
     private void ResetToIdle()
     {
         _state = State.Idle;

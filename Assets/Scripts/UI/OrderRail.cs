@@ -1,4 +1,5 @@
 using ColorFood.Data;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,6 +24,25 @@ public class OrderRail : MonoBehaviour
     private readonly List<OrderTicket> _tickets = new List<OrderTicket>();
     private float _timer;
     private bool _patiencePaused;
+    private bool _halted;
+
+    /// <summary>Một đơn được giao đúng món.</summary>
+    public event Action<OrderTicket> TicketCompleted;
+    /// <summary>Một khách bỏ đi vì hết kiên nhẫn.</summary>
+    public event Action<OrderTicket> TicketMissed;
+
+    /// <summary>
+    /// Dừng hẳn quầy order (hết ngày): không ra đơn mới, kiên nhẫn của các đơn đang chờ đứng yên.
+    /// </summary>
+    public bool Halted
+    {
+        get => _halted;
+        set
+        {
+            _halted = value;
+            foreach (OrderTicket t in _tickets) if (t != null) t.PatiencePaused = _patiencePaused || _halted;
+        }
+    }
 
     /// <summary>Các món khách có thể gọi — cũng là các công thức nồi / chảo dùng để nhận món.</summary>
     public IReadOnlyList<RecipeDefinition> Dishes => dishes ?? new RecipeDefinition[0];
@@ -58,8 +78,8 @@ public class OrderRail : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        _timer += Time.deltaTime;
-        if (_timer >= spawnInterval && HasRoomToSpawn())
+        if (!_halted) _timer += Time.deltaTime;
+        if (!_halted && _timer >= spawnInterval && HasRoomToSpawn())
         {
             _timer = 0f;
             Spawn();
@@ -82,7 +102,7 @@ public class OrderRail : MonoBehaviour
 
         RecipeDefinition dish = PickValidRecipe();       // chọn ngẫu nhiên 1 món hợp lệ
         t.Setup(dish, patienceDuration);
-        t.PatiencePaused = _patiencePaused;
+        t.PatiencePaused = _patiencePaused || _halted;
         t.Removed += OnTicketRemoved;
         t.Clicked += OnTicketClicked;                    // bấm thẻ → mở popup
 
@@ -117,7 +137,7 @@ public class OrderRail : MonoBehaviour
         var valid = new List<RecipeDefinition>();
         foreach (RecipeDefinition r in dishes)
             if (r != null && r.IsValid) valid.Add(r);
-        return valid.Count > 0 ? valid[Random.Range(0, valid.Count)] : null;
+        return valid.Count > 0 ? valid[UnityEngine.Random.Range(0, valid.Count)] : null;
     }
 
     private void OnTicketClicked(OrderTicket t) => ShowDish(t);
@@ -130,12 +150,36 @@ public class OrderRail : MonoBehaviour
     private void OnTicketRemoved(OrderTicket t)
     {
         _tickets.Remove(t);   // các thẻ phía sau sẽ tự chạy lên lấp chỗ
+        if (t.IsCompleted) TicketCompleted?.Invoke(t);
+        else TicketMissed?.Invoke(t);
+    }
+
+    /// <summary>Đổi danh sách món khách có thể gọi (vd sang ngày / level mới).</summary>
+    public void SetDishes(IList<RecipeDefinition> list)
+    {
+        dishes = list != null ? new List<RecipeDefinition>(list).ToArray() : new RecipeDefinition[0];
+    }
+
+    /// <summary>
+    /// Xóa ngay mọi thẻ đơn (không tính là bỏ lỡ). Thẻ đầu tiên của lượt sau ra ngay.
+    /// </summary>
+    public void ClearAll()
+    {
+        foreach (OrderTicket t in _tickets)
+        {
+            if (t == null) continue;
+            t.Removed -= OnTicketRemoved;
+            t.Clicked -= OnTicketClicked;
+            Destroy(t.gameObject);
+        }
+        _tickets.Clear();
+        _timer = spawnInterval;
     }
 
     /// <summary>KitchenScreen gọi khi mở / đóng màn vẽ.</summary>
     public void SetPatiencePaused(bool paused)
     {
         _patiencePaused = paused;
-        foreach (OrderTicket t in _tickets) t.PatiencePaused = paused;
+        foreach (OrderTicket t in _tickets) t.PatiencePaused = paused || _halted;
     }
 }

@@ -77,6 +77,18 @@ public class ServingPlace : MonoBehaviour
         return true;
     }
 
+    /// <summary>Bỏ hết món đang chờ giao (vd sang ngày mới).</summary>
+    public void Clear()
+    {
+        foreach (DishView v in _dishes)
+        {
+            if (v == null) continue;
+            v.Dish.Dispose();
+            Destroy(v.gameObject);
+        }
+        _dishes.Clear();
+    }
+
     private void Remove(DishView v)
     {
         _dishes.Remove(v);
